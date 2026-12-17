@@ -61,7 +61,8 @@
 <meta property="og:description" content="{{ $description }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:image" content="{{ $image }}" />
-<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}" />
+{{- $ogLocale := replace site.Language.Locale "-" "_" }}{{ if eq $ogLocale "en" }}{{ $ogLocale = "en_US" }}{{ end }}
+<meta property="og:locale" content="{{ $ogLocale }}" />
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary" />

@@ -31,10 +31,10 @@ about:
  My primary interests in life are music, art, culture and high-tech. I enjoy spending time with my family and friends when I have free time."
  buttons :
   - icon: "icon-linkedin-fill"
-    btnText: "Linkedin"
+    btnText: "LinkedIn"
     URL: "https://www.linkedin.com/in/quinteirosmiguel/"
   - icon: "icon-github-line"
-    btnText: "Github"
+    btnText: "GitHub"
     URL: "https://github.com/quinteirosm"
  image:
   x: "img/who-am-i/my-picture.png"
@@ -116,13 +116,13 @@ client_and_work:
     description: "An API and a mobile app connecting dog owners and walkers in their neighbourhood: profiles, scheduled walks, live position tracking and notifications. Built in a team of 3 for the web architecture and mobile development courses (3rd year).<br><br><b>Role:</b> API development and work on the mobile app.<br><b>Stack:</b> Node.js, Express, MongoDB, WebSockets, Swagger, Jest · Ionic, Angular, Capacitor (Android), Leaflet."
     buttons:
      - icon: "icon-arrow-right"
-       btnText: "API's documentation"
+       btnText: "API documentation"
        URL: "https://dogwalkapi.onrender.com/api-docs/"
      - icon: "icon-github-line"
-       btnText: "API's repository"
+       btnText: "API repository"
        URL: "https://github.com/Tupidix/DogWalkAPI"
      - icon: "icon-github-line"
-       btnText: "App's repository"
+       btnText: "App repository"
        URL: "https://github.com/Tupidix/DogWalkAPP"
     image:
       x: "img/works/DogWalk.png"
@@ -142,7 +142,7 @@ client_and_work:
     description: "A web app for the radio Couleur3 to make listening more interactive. Started at the RTS Hackdays 2023, where our team won 3rd prize, then developed further as our 4th-semester project at HEIG-VD.<br><br><b>Role:</b> Project management and full-stack development.<br><b>Stack:</b> Laravel, Vue.js, Bootstrap, Pusher (real-time)."
     buttons:
      - icon: "icon-github-line"
-       btnText: "Github repository"
+       btnText: "GitHub repository"
        URL: "https://github.com/loicfontaine/FlopV2"
      - icon: "icon-arrow-right"
        btnText: "Read the report (FR)"
@@ -155,7 +155,7 @@ client_and_work:
     description: "A data visualisation website comparing the sleep of two people, one of whom has sleep apnea. Built in a team of 2 for the D3.js course (2nd year).<br><br><b>Role:</b> Data processing and front-end support.<br><b>Stack:</b> D3.js, JavaScript, Vite, Netlify."
     buttons:
      - icon: "icon-github-line"
-       btnText: "Github repository"
+       btnText: "GitHub repository"
        URL: "https://github.com/quinteirosm/visualdon-projet-sommeil"
      - icon: "icon-arrow-right"
        btnText: "Website"
