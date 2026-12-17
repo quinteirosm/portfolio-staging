@@ -78,6 +78,11 @@ a.lang-switch__item:focus-visible {
 .theme-toggle:hover {
 	color: #e93e34;
 }
+/* No ring after a mouse or touch click; keyboard users still get the outline below. */
+.theme-toggle:focus:not(:focus-visible),
+.lang-switch__item:focus:not(:focus-visible) {
+	outline: none;
+}
 .theme-toggle:focus-visible,
 .lang-switch__item:focus-visible {
 	outline: 2px solid #e93e34;

@@ -8,7 +8,8 @@
       {{- /* Language and colour-mode switches: always visible, also on mobile. */}}
       <div class="header-tools">
         <nav class="lang-switch" aria-label="{{ i18n "languageMenu" }}">
-          {{- range site.Home.AllTranslations }}
+          {{- /* French first, then English */}}
+          {{- range sort site.Home.AllTranslations "Language.Lang" "desc" }}
           {{- if eq .Language.Lang site.Language.Lang }}
           <span class="lang-switch__item is-current" aria-current="true">{{ .Language.Label }}</span>
           {{- else }}
