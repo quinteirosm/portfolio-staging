@@ -1,0 +1,22 @@
+{{- /* 404 page built like the home page: same head (styles, dark mode, language detection),
+       header and footer, so it looks and behaves like the rest of the site. */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+    {{ partial "head.html" . }}
+    {{ partial "head_custom.html" . }}
+</head>
+<body>
+    {{ partial "header.html" . }}
+    <section class="section four-o-four">
+        <div class="container text-center">
+            <h1 class="display-1">404</h1>
+            <h2 class="h4">{{ i18n "notFoundTitle" }}</h2>
+            <p class="lead">{{ i18n "notFoundText" }}</p>
+            <a href="{{ site.Home.RelPermalink }}" class="btn btn-primary">{{ i18n "backHome" }} <i class="icon-arrow-right"></i></a>
+        </div>
+    </section>
+    {{ partial "footer.html" . }}
+    {{ partial "base-foot.html" . }}
+</body>
+</html>

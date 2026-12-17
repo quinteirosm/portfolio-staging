@@ -6,3 +6,7 @@ formSent: "Merci, votre message a bien été envoyé. Je vous réponds au plus v
 formMailSubject: "Nouveau message depuis le portfolio"
 formMailTitle: "Nouveau message de portfolio"
 formTopicField: "Sujet"
+formError: "Désolé, votre message n'a pas pu être envoyé. Réessayez dans un instant, ou écrivez-moi à l'adresse e-mail indiquée sur cette page."
+formSending: "Envoi…"
+notFoundTitle: "Page introuvable"
+notFoundText: "Désolé, la page que vous cherchez n'existe pas ou a été déplacée."

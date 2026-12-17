@@ -11,6 +11,7 @@
             <div class="row pt-2">
                 <div class="col-12 col-lg-7">
                     <p class="contact__sent" role="status" hidden>{{ i18n "formSent" }}</p>
+                    <p class="contact__error" role="alert" hidden>{{ i18n "formError" }}</p>
                     {{- if $w3f }}
                     <form action="https://api.web3forms.com/submit" method="POST">
                     {{- else }}
@@ -40,7 +41,7 @@
                         </div>
                         <div class="row pt-4">
                             <div class="col-12">
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn btn-primary" data-sending="{{ i18n "formSending" }}">
                                     <i class="{{ $c.button.icon }}"></i>
                                     {{ $c.button.btnText }}
                                 </button>

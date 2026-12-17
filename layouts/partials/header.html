@@ -43,7 +43,7 @@
           </li>
           {{- range site.Menus.header }}
           <li class="nav-item">
-            <a data-scroll class="nav-link" href="{{ .URL }}">{{ .Name | upper }}</a>
+            <a data-scroll class="nav-link" href="{{ if not $.IsHome }}{{ site.Home.RelPermalink }}{{ end }}{{ .URL }}">{{ .Name | upper }}</a>
           </li>
           {{- end }}
         </ul>

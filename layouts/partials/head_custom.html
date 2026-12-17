@@ -8,6 +8,9 @@
 {{- if site.Params.noindex }}
 <meta name="robots" content="noindex, nofollow" />
 {{- end }}
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex" />
+{{- end }}
 {{- with site.Params.protection }}{{ if .blockAI }}
 <!-- Opt out of AI training and text-and-data mining (EU DSM Directive, art. 4; TDMRep) -->
 <meta name="robots" content="noai, noimageai" />

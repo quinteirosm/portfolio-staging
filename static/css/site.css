@@ -187,10 +187,7 @@ html[data-mode="dark"] body {
 	border-color: var(--ink);
 }
 
-/* Section separators and education slashes */
-[data-mode="dark"] .section--border-bottom::after {
-	background-color: var(--line);
-}
+/* Education slashes */
 [data-mode="dark"] .education::before {
 	background-color: #22262c;
 }
@@ -354,4 +351,38 @@ section[id] {
 	section[id] {
 		scroll-margin-top: 69px;
 	}
+}
+
+/* ---------- 7. No separator lines between sections (light and dark): the spacing is enough ---------- */
+.section--border-bottom::after {
+	content: none;
+	display: none;
+}
+
+/* ---------- 8. Contact form sent in the background (js/site.js) ---------- */
+.contact__error {
+	margin-bottom: 24px;
+	padding: 14px 18px;
+	border-left: 3px solid #c0392b;
+	background: #fdecea;
+	color: #7f1d1d;
+	font-weight: 600;
+}
+[data-mode="dark"] .contact__error {
+	background: #2a1715;
+	color: #f5c6c0;
+}
+.contact form[aria-busy="true"] button[type="submit"] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+/* ---------- 9. 404 page ---------- */
+.four-o-four {
+	min-height: calc(100vh - 200px);
+	display: flex;
+	align-items: center;
+}
+.four-o-four .container {
+	width: 100%;
 }

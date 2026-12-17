@@ -72,6 +72,40 @@
     }
   }
 
+  // Contact form sent in the background (Web3Forms answers in JSON): the visitor stays on the page
+  // and sees the confirmation, or an error message with the form kept as typed. Without fetch the
+  // form posts normally and Web3Forms sends the visitor back with ?sent=1.
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!form || !window.fetch || !window.FormData || !/api\.web3forms\.com/.test(form.action)) return;
+    e.preventDefault();
+    if (form.getAttribute("aria-busy") === "true") return;
+    var box = form.parentNode;
+    var sent = box.querySelector(".contact__sent"), failed = box.querySelector(".contact__error");
+    var button = form.querySelector('button[type="submit"]');
+    var label = button ? button.innerHTML : "";
+    if (sent) sent.hidden = true;
+    if (failed) failed.hidden = true;
+    form.setAttribute("aria-busy", "true");
+    if (button) { button.disabled = true; if (button.getAttribute("data-sending")) button.textContent = button.getAttribute("data-sending"); }
+    var data = new FormData(form);
+    data.delete("redirect");
+    function done(ok) {
+      form.removeAttribute("aria-busy");
+      if (button) { button.disabled = false; button.innerHTML = label; }
+      var note = ok ? sent : failed;
+      if (ok) form.reset();
+      if (note) {
+        note.hidden = false;
+        if (note.getBoundingClientRect().top < 60) note.scrollIntoView({ block: "center" });
+      }
+    }
+    window.fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: data })
+      .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+      .then(function (json) { done(!!(json && json.success)); })
+      .catch(function () { done(false); });
+  });
+
   // Language switch without reloading: fetch the other language's page and swap the content in
   // place, keeping the scroll position, colour mode and header. Each language is still a real page
   // (for search engines, shared links and the back button). Any failure falls back to a normal load.

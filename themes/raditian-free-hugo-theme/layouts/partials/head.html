@@ -22,7 +22,7 @@
 <!-- End Google Tag Manager -->
 {{ end }}
 <!-- endinject -->
-<title>{{ (index hugo.Data site.Language.Lang).homepage.head.title }}</title>
+<title>{{ if eq .Kind "404" }}404 | {{ end }}{{ (index hugo.Data site.Language.Lang).homepage.head.title }}</title>
 <style>
     /* Fade In animation triggering after font load or 3s timeout */
     .rad-fade-in {
