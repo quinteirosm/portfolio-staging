@@ -194,7 +194,7 @@ contact:
   address: "quinteiros.m@ik.me"
  button:
   icon: "icon-mail-fill"
-  btnText: "Send Message"
+  btnText: "Send message"
 
 # newsletter
 newsletter:
