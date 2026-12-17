@@ -1,6 +1,14 @@
 <div class="col-12 col-md-7 mt-4 mt-md-0 my-md-auto">
   <h3>{{ .title }}</h3>
-  <p class="lead">{{ .description | safeHTML }}</p>
+  {{- /* The description is written with <br> line breaks (context, Role, Stack): each part becomes
+         its own paragraph, spaced by half a line (see .work__desc in css/site.css). */}}
+  <div class="work__desc">
+    {{- range split (replaceRE `(\s*<br\s*/?>\s*)+` "\n" (trim .description " \n")) "\n" }}
+    {{- with trim . " " }}
+    <p class="lead">{{ . | safeHTML }}</p>
+    {{- end }}
+    {{- end }}
+  </div>
   {{- range .buttons }}
   <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
     {{ .btnText }}

@@ -331,3 +331,14 @@ html[data-mode="dark"] body {
 	background: #16261d;
 	color: #b7e4c7;
 }
+
+/* ---------- 5. Portfolio descriptions: context, Role and Stack as paragraphs, half a line apart ---------- */
+.work__desc {
+	margin-bottom: 30px;
+}
+.work__desc p.lead {
+	margin: 0;
+}
+.work__desc p.lead + p.lead {
+	margin-top: 0.5em;
+}

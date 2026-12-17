@@ -204,6 +204,20 @@
     });
   }
 
+  // Home links (brand, HOME in the menu and footer) point to the page itself: scroll back to the
+  // top instead of reloading it. Without JavaScript they stay plain links to the home page.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a.js-top") : null;
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (link.pathname !== window.location.pathname) return;
+    e.preventDefault();
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+    if (window.location.hash && window.history.replaceState) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+  });
+
   // Menu links scroll smoothly (theme's smooth-scroll). Images that load during the scroll make the
   // page longer, so the scroll can stop short of its section: once it stops, settle on the section.
   function settle(anchor, tries) {

@@ -1,7 +1,7 @@
 <header class="header fixed-top rad-animation-group" id="header">
   <div class="container rad-fade-in">
     <nav class="navbar navbar-expand-lg navbar-light p-0">
-      <a class="navbar-brand" href="{{ site.Home.RelPermalink }}">
+      <a class="navbar-brand js-top" href="{{ site.Home.RelPermalink }}">
         <span>{{ site.Params.logo.text1 }}</span>
       </a>
 
@@ -39,7 +39,7 @@
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav ml-lg-auto">
           <li class="nav-item">
-            <a class="nav-link" href="{{ site.Home.RelPermalink }}">{{ i18n "home" | upper }}</a>
+            <a class="nav-link js-top" href="{{ site.Home.RelPermalink }}">{{ i18n "home" | upper }}</a>
           </li>
           {{- range site.Menus.header }}
           <li class="nav-item">
