@@ -96,7 +96,7 @@ defaultContentLanguageInSubdir = false
   # public) the form posts there and the e-mail address never appears in the page.
   # Left empty, the form falls back to the FormSubmit address in data/*/homepage.yml.
   [params.contactForm]
-    web3formsKey = ""
+    web3formsKey = "dbf0658c-d31f-4dec-8502-c34d8405ce1c"
 
   # Protection against scraping. These are requests that well-behaved crawlers honour;
   # nothing on a public static site can stop a scraper that ignores them.
