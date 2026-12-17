@@ -30,11 +30,4 @@
 .section div[class*="col-"] img.image-left-overflow {
 	margin-left: 0;
 }
-@media (max-width: 767px) {
-	/* The theme widens this column past the screen on mobile: centre the photo
-	   and keep the same 24px side margins as the text. */
-	#about .about__profile-picture img {
-		max-width: calc(100vw - 48px);
-		margin: 0 auto;
-	}
-}
+

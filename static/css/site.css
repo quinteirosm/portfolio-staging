@@ -23,7 +23,7 @@
 .header .navbar-collapse {
 	order: 4;
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
 	.header .navbar-collapse {
 		order: 2;
 	}
@@ -267,27 +267,6 @@ html[data-mode="dark"] body {
 	}
 }
 
-/* 992-1199px: the menu plus the switches only just fit, so tighten the spacing. */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-	.header .navbar-brand {
-		margin-right: 8px;
-	}
-	.header .navbar .nav-item .nav-link {
-		padding-left: 5px;
-		padding-right: 5px;
-	}
-	.header-tools {
-		margin-left: 8px;
-		gap: 2px;
-	}
-	.lang-switch__item {
-		min-width: 32px;
-	}
-	.theme-toggle {
-		width: 36px;
-		height: 36px;
-	}
-}
 
 /* ---------- 3. Image reveal (classes set by js/site.js) ----------
    An image loaded in time is revealed with its block, by the theme's own text animation.
@@ -506,19 +485,64 @@ section[id] {
 		margin-right: 0;
 	}
 }
-/* 992-1199px: logo + name + full menu + switches only fit if everything is a little tighter. */
+
+/* ---------- 12. Menu collapses below 1200px (navbar-expand-xl) ----------
+   Keeps the large-screen logo and name size everywhere from 768px instead of shrinking them
+   to squeeze the full menu in. The theme styles the menu as a desktop bar from 992px:
+   between 992 and 1199px it must look like the mobile menu again. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
-	.header .navbar-brand span:first-child {
-		font-size: 21px;
-		letter-spacing: -0.8px;
+	.header .navbar-nav {
+		flex-direction: column;
+		align-self: auto;
 	}
-	.header .navbar-brand .brand-logo {
-		height: 28px;
-		margin-right: 6px;
+	.header .navbar-collapse {
+		margin-top: 30px;
+		overflow-y: auto;
+		max-height: calc(100vh - 123px);
+	}
+	.header .navbar .nav-item {
+		width: 100%;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+	}
+	.header .navbar .nav-item:first-child {
+		border-top: 1px solid rgba(0, 0, 0, 0.1);
 	}
 	.header .navbar .nav-item .nav-link {
-		font-size: 12.5px;
-		padding-left: 4px;
-		padding-right: 4px;
+		font-size: 18px;
+		padding-top: 20px;
+		padding-bottom: 20px;
+	}
+	.header .navbar .nav-item:hover .nav-link::after {
+		transform: scaleX(0);
+	}
+}
+
+/* Logo in proportion with the name: the name is 25px below 768px, 32.9px above. */
+@media (min-width: 480px) and (max-width: 767.98px) {
+	.header .navbar-brand .brand-logo {
+		height: 26px;
+		margin-right: 6px;
+	}
+}
+
+/* ---------- 13. About on phones: photo first, as wide as the text column ---------- */
+@media (max-width: 767.98px) {
+	.about__profile-picture {
+		flex: 0 0 100%;
+		max-width: 100%;
+		width: 100%;
+		margin: 0 0 32px;
+	}
+	#about .about__profile-picture img {
+		width: 100%;
+		max-width: 100%;
+		margin: 0;
+	}
+}
+/* Collapsed menu (below 1200px) in dark mode: visible separators between the links */
+@media (max-width: 1199.98px) {
+	[data-mode="dark"] .header .navbar .nav-item,
+	[data-mode="dark"] .header .navbar .nav-item:first-child {
+		border-color: var(--line);
 	}
 }
