@@ -28,7 +28,7 @@
                         </div>
                         <div class="row pt-4">
                             <div class="col-12">
-                                <input type="text" name="subject" id="subject"
+                                <input type="text" name="{{ if $w3f }}{{ i18n "formTopicField" }}{{ else }}subject{{ end }}" id="subject"
                                        placeholder="{{ $c.form.subject }}"/>
                             </div>
                         </div>
@@ -48,6 +48,9 @@
                         </div>
                         {{- if $w3f }}
                         <input type="hidden" name="access_key" value="{{ $w3f }}">
+                        {{- /* "subject" is the subject of the e-mail Miguel receives; the visitor's own subject
+                               is sent in the message body as "Topic" / "Sujet". */}}
+                        <input type="hidden" name="subject" value="{{ i18n "formMailTitle" }}">
                         <input type="hidden" name="from_name" value="{{ i18n "formMailSubject" }} ({{ site.Language.Label }})">
                         <input type="hidden" name="redirect" value="{{ site.Home.Permalink }}?sent=1#contact">
                         {{- /* Honeypot: hidden from people, ticked by spam bots; Web3Forms drops those messages. */}}
