@@ -1,6 +1,6 @@
 {{- $title := (index hugo.Data site.Language.Lang).homepage.head.title -}}
 {{- $description := site.Params.description -}}
-{{- $image := site.Params.ogImage | default "img/who-am-i/my-picture.png" | absURL -}}
+{{- $image := site.Params.ogImage | default "img/og-image.png" | absURL -}}
 <meta name="description" content="{{ $description }}" />
 <meta name="author" content="{{ site.Params.author }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
@@ -61,11 +61,14 @@
 <meta property="og:description" content="{{ $description }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:image" content="{{ $image }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Miguel Quinteiros" />
 {{- $ogLocale := replace site.Language.Locale "-" "_" }}{{ if eq $ogLocale "en" }}{{ $ogLocale = "en_US" }}{{ end }}
 <meta property="og:locale" content="{{ $ogLocale }}" />
 
 <!-- Twitter / X -->
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ $title }}" />
 <meta name="twitter:description" content="{{ $description }}" />
 <meta name="twitter:image" content="{{ $image }}" />
