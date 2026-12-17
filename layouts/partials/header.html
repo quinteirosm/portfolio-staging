@@ -3,9 +3,6 @@
     <nav class="navbar navbar-expand-xl navbar-light p-0">
       <a class="navbar-brand js-top" href="{{ site.Home.RelPermalink }}">
         <span class="brand-name">{{ site.Params.logo.text1 }}</span>
-        {{- /* Hand-drawn M (assets/logo-m.svg, drawn in the name's colour). Shown before the name;
-               on small phones the name is visually hidden and only the M remains. */}}
-        {{ with resources.Get "logo-m.svg" }}{{ replace .Content "<svg " "<svg class=\"brand-logo\" aria-hidden=\"true\" focusable=\"false\" " | safeHTML }}{{ end }}
       </a>
 
       {{- /* Language and colour-mode switches: always visible, also on mobile. */}}

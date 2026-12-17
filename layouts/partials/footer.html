@@ -1,6 +1,8 @@
 <footer class="footer">
   <div class="container">
     <div class="footer__left">
+      {{- /* Hand-drawn M (assets/logo-m.svg), in the accent colour, above the copyright line. */}}
+      {{ with resources.Get "logo-m.svg" }}{{ replace .Content "<svg " "<svg class=\"footer__logo\" aria-hidden=\"true\" focusable=\"false\" " | safeHTML }}{{ end }}
       <div class="footer__copy">{{ site.Params.copyright }}</div>
     </div>
     <div class="footer__links">
