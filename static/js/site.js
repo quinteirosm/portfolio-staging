@@ -49,16 +49,19 @@
   // E-mail address and form endpoint are stored encoded in the HTML (params.protection.hideEmail)
   // and only put together here, in the visitor's browser.
   function decode(v) { try { return window.atob(v); } catch (e) { return ""; } }
-  var mails = document.querySelectorAll("a.js-email[data-e]");
-  for (var k = 0; k < mails.length; k++) {
-    var address = decode(mails[k].getAttribute("data-e"));
-    if (address) { mails[k].href = "mailto:" + address; mails[k].textContent = address; }
+  function revealContacts(scope) {
+    var mails = scope.querySelectorAll("a.js-email[data-e]");
+    for (var k = 0; k < mails.length; k++) {
+      var address = decode(mails[k].getAttribute("data-e"));
+      if (address) { mails[k].href = "mailto:" + address; mails[k].textContent = address; }
+    }
+    var forms = scope.querySelectorAll("form[data-action]");
+    for (var f = 0; f < forms.length; f++) {
+      var action = decode(forms[f].getAttribute("data-action"));
+      if (action) forms[f].setAttribute("action", action);
+    }
   }
-  var forms = document.querySelectorAll("form[data-action]");
-  for (var f = 0; f < forms.length; f++) {
-    var action = decode(forms[f].getAttribute("data-action"));
-    if (action) forms[f].setAttribute("action", action);
-  }
+  revealContacts(document);
 
   // Back from the form service (?sent=1): show the confirmation and clean the address bar.
   if (/[?&]sent=1(&|$)/.test(window.location.search)) {
@@ -69,9 +72,150 @@
     }
   }
 
-  // Remember an explicit language choice so the browser-language redirect no longer applies.
-  var links = document.querySelectorAll(".lang-switch a[data-lang]");
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener("click", function () { save("lang", this.getAttribute("data-lang")); });
+  // Language switch without reloading: fetch the other language's page and swap the content in
+  // place, keeping the scroll position, colour mode and header. Each language is still a real page
+  // (for search engines, shared links and the back button). Any failure falls back to a normal load.
+  var pages = {};
+  function getPage(url) {
+    if (!pages[url]) {
+      pages[url] = window.fetch(url, { credentials: "same-origin" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+      pages[url].catch(function () { delete pages[url]; });
+    }
+    return pages[url];
   }
+  function contentBlocks(doc) {
+    return Array.prototype.filter.call(doc.body.children, function (el) {
+      return el.tagName !== "SCRIPT" && el.tagName !== "HEADER";
+    });
+  }
+  function copyAttr(doc, selector, attr) {
+    var from = doc.querySelector(selector), to = document.querySelector(selector);
+    if (from && to) to.setAttribute(attr, from.getAttribute(attr));
+  }
+  var swapTo = function (url, push) {
+    return getPage(url).then(function (doc) {
+      var oldBlocks = contentBlocks(document), newBlocks = contentBlocks(doc);
+      var header = document.getElementById("header"), newHeader = doc.getElementById("header");
+      if (!header || !newHeader || oldBlocks.length !== newBlocks.length) throw new Error("layout");
+      // Address first: relative links and images in the new content resolve against it.
+      if (push) window.history.pushState({ lang: doc.documentElement.getAttribute("lang") }, "", url);
+
+      // Remember which block is at the top of the screen, and where, to land at the same place.
+      var top = header.getBoundingClientRect().height, anchor = 0, offset = 0;
+      for (var i = 0; i < oldBlocks.length; i++) {
+        var r = oldBlocks[i].getBoundingClientRect();
+        if (r.bottom > top) { anchor = i; offset = r.top; break; }
+      }
+
+      // Header: menu, language switch, brand link and toggle label (the header element itself stays).
+      var swaps = ["#navbarSupportedContent", ".lang-switch"];
+      for (var h = 0; h < swaps.length; h++) {
+        var a = header.querySelector(swaps[h]), b = newHeader.querySelector(swaps[h]);
+        if (a && b) a.innerHTML = b.innerHTML;
+      }
+      copyAttr(doc, ".navbar-brand", "href");
+      copyAttr(doc, "#theme-toggle", "aria-label");
+      copyAttr(doc, "#theme-toggle", "title");
+
+      // Content: new blocks shown as they are, without replaying the entrance animations.
+      for (var n = 0; n < newBlocks.length; n++) {
+        var block = document.importNode(newBlocks[n], true);
+        var animated = [block].concat(Array.prototype.slice.call(block.querySelectorAll("[class*='rad-']")));
+        for (var m = 0; m < animated.length; m++) {
+          animated[m].classList.remove("rad-fade-down", "rad-fade-in", "rad-fade-in-long", "rad-scale-down", "rad-waiting", "rad-animate");
+        }
+        var imgs = block.querySelectorAll("img.lozad[data-src]");
+        for (var q = 0; q < imgs.length; q++) {
+          if (imgs[q].getAttribute("data-srcset")) imgs[q].setAttribute("srcset", imgs[q].getAttribute("data-srcset"));
+          imgs[q].setAttribute("src", imgs[q].getAttribute("data-src"));
+          imgs[q].setAttribute("data-loaded", "true");
+          imgs[q].classList.add("is-loaded");
+        }
+        oldBlocks[n].parentNode.replaceChild(block, oldBlocks[n]);
+      }
+      revealContacts(document);
+      if (window.jQuery) {
+        // The theme closes the mobile menu when a menu link is used: bind that to the new links.
+        window.jQuery("#navbarSupportedContent a.nav-link").on("click", function () {
+          var menu = window.jQuery(".navbar-collapse");
+          if (menu.hasClass("show")) window.jQuery(".navbar-toggler").click();
+        });
+      }
+
+      // Page-level details: language, title, description and link-preview tags.
+      root.setAttribute("lang", doc.documentElement.getAttribute("lang"));
+      document.title = doc.title;
+      var metas = ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]',
+        'meta[property="og:url"]', 'meta[property="og:locale"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]'];
+      for (var t = 0; t < metas.length; t++) copyAttr(doc, metas[t], "content");
+      copyAttr(doc, 'link[rel="canonical"]', "href");
+
+      var target = contentBlocks(document)[anchor];
+      if (target) window.scrollTo(0, window.pageYOffset + target.getBoundingClientRect().top - offset);
+    });
+  };
+
+  var canSwap = !!(window.fetch && window.DOMParser && window.history && window.history.pushState && window.Promise);
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest(".lang-switch a[data-lang]") : null;
+    if (!link) return;
+    // Remember an explicit choice, so the browser-language redirect no longer applies.
+    save("lang", link.getAttribute("data-lang"));
+    if (!canSwap || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var url = link.href;
+    swapTo(url, true).catch(function () { window.location.href = url; });
+  });
+  // Start fetching the other language as soon as the visitor shows interest in the switch.
+  function prefetch(e) {
+    var link = e.target.closest ? e.target.closest(".lang-switch a[data-lang]") : null;
+    if (link && canSwap) getPage(link.href).catch(function () {});
+  }
+  document.addEventListener("pointerover", prefetch);
+  document.addEventListener("focusin", prefetch);
+  document.addEventListener("touchstart", prefetch, { passive: true });
+  // Back and forward buttons: show the language of the address now in the bar. The language of an
+  // address comes from the page's alternate links (the same list in every language).
+  // Resolved once at load: after pushState, relative addresses would resolve against the new URL.
+  var altPages = Array.prototype.map.call(document.querySelectorAll('link[rel="alternate"][data-lang]'), function (l) {
+    return { lang: l.getAttribute("data-lang"), url: l.href.split("#")[0] };
+  });
+  function langOf(url) {
+    var bare = String(url).split("#")[0].split("?")[0];
+    for (var i = 0; i < altPages.length; i++) {
+      if (altPages[i].url === bare) return altPages[i].lang;
+    }
+    return null;
+  }
+  var shownLang = langOf(window.location.href);
+  var swapToBase = swapTo;
+  swapTo = function (url, push) {
+    return swapToBase(url, push).then(function () { shownLang = langOf(url) || shownLang; });
+  };
+  if (canSwap) {
+    window.addEventListener("popstate", function () {
+      var wanted = langOf(window.location.href);
+      if (!wanted || wanted === shownLang) return;
+      var url = window.location.href.split("#")[0];
+      swapTo(url, false).catch(function () { window.location.reload(); });
+    });
+  }
+
+  // Menu links scroll smoothly (theme's smooth-scroll). Images that load during the scroll make the
+  // page longer, so the scroll can stop short of its section: once it stops, settle on the section.
+  function settle(anchor, tries) {
+    var gap = anchor.getBoundingClientRect().top;
+    if (Math.abs(gap) <= 2 || tries <= 0) return;
+    window.scrollTo({ top: window.pageYOffset + gap, behavior: "smooth" });
+    window.setTimeout(function () { settle(anchor, tries - 1); }, 900);
+  }
+  document.addEventListener("scrollStop", function (e) {
+    var anchor = e.detail && e.detail.anchor;
+    if (anchor && anchor.getBoundingClientRect && anchor !== document.documentElement) {
+      window.setTimeout(function () { settle(anchor, 3); }, 150);
+    }
+  });
 })();
