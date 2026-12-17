@@ -1,0 +1,10 @@
+<div class="col-12 col-md-7 mt-4 mt-md-0 my-md-auto">
+  <h3>{{ .title }}</h3>
+  <p class="lead">{{ .description | safeHTML }}</p>
+  {{- range .buttons }}
+  <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
+    {{ .btnText }}
+    <i class="{{ .icon | default "icon-arrow-right" }}"></i>
+  </a>
+  {{- end }}
+</div>

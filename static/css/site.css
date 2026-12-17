@@ -1,0 +1,307 @@
+/* Site additions on top of the Raditian theme:
+   1. language + colour-mode switches in the header
+   2. dark mode (html[data-mode="dark"], set before first paint in head_custom.html) */
+
+/* ---------- 1. Header switches ---------- */
+.header .navbar {
+	flex-wrap: wrap;
+}
+.header-tools {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	order: 2;
+}
+.header .navbar-toggler,
+.header .navbar-toggler:not(.nav-link) {
+	order: 3;
+	position: static;
+	margin-left: 8px;
+	padding: 4px;
+}
+.header .navbar-collapse {
+	order: 4;
+}
+@media (min-width: 992px) {
+	.header .navbar-collapse {
+		order: 2;
+	}
+	.header-tools {
+		order: 3;
+		margin-left: 24px;
+	}
+}
+
+.lang-switch {
+	display: flex;
+	align-items: center;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+.lang-switch__item {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 6px;
+	color: #6b7177;
+	text-decoration: none;
+}
+.lang-switch__item + .lang-switch__item {
+	border-left: 1px solid #dbe0e4;
+}
+.lang-switch__item.is-current {
+	color: #000;
+}
+a.lang-switch__item:hover,
+a.lang-switch__item:focus-visible {
+	color: #e93e34;
+	text-decoration: none;
+}
+
+.theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #000;
+	cursor: pointer;
+}
+.theme-toggle:hover {
+	color: #e93e34;
+}
+.theme-toggle:focus-visible,
+.lang-switch__item:focus-visible {
+	outline: 2px solid #e93e34;
+	outline-offset: 2px;
+}
+.theme-toggle__sun {
+	display: none;
+}
+[data-mode="dark"] .theme-toggle__sun {
+	display: block;
+}
+[data-mode="dark"] .theme-toggle__moon {
+	display: none;
+}
+
+/* ---------- 2. Dark mode ---------- */
+[data-mode="dark"] {
+	color-scheme: dark;
+	--bg: #121417;
+	--surface: #1b1e23;
+	--ink: #eceef0;
+	--ink-soft: #b4bac1;
+	--line: #2d3238;
+	--accent: #ff6157;
+}
+
+[data-mode="dark"] body,
+html[data-mode="dark"] body {
+	background-color: var(--bg);
+	color: var(--ink);
+}
+[data-mode="dark"] h1,
+[data-mode="dark"] h2,
+[data-mode="dark"] h3,
+[data-mode="dark"] h4,
+[data-mode="dark"] .display-1,
+[data-mode="dark"] .lead,
+[data-mode="dark"] .education__title,
+[data-mode="dark"] .experience__title,
+[data-mode="dark"] b {
+	color: var(--ink);
+}
+[data-mode="dark"] p,
+[data-mode="dark"] .education__date,
+[data-mode="dark"] .education__degree,
+[data-mode="dark"] .experience__date,
+[data-mode="dark"] .contact__info h4 {
+	color: var(--ink-soft);
+}
+[data-mode="dark"] .experience__company,
+[data-mode="dark"] .header .navbar-brand span:first-child {
+	color: var(--accent);
+}
+[data-mode="dark"] span a,
+[data-mode="dark"] .contact__info span {
+	color: var(--ink);
+	border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+[data-mode="dark"] span a:hover {
+	color: var(--ink-soft);
+}
+
+/* Header and mobile menu */
+[data-mode="dark"] .header--sticky-triggered,
+[data-mode="dark"] .header.collapse.show::before,
+[data-mode="dark"] .header.collapsing::before {
+	background-color: var(--surface);
+	box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.5);
+}
+[data-mode="dark"] .header .navbar .nav-item .nav-link,
+[data-mode="dark"] .header .navbar-light .navbar-nav .nav-link {
+	color: var(--ink);
+}
+[data-mode="dark"] .header .navbar .nav-item .nav-link::after {
+	background-color: rgba(255, 255, 255, 0.6);
+}
+[data-mode="dark"] .header .navbar-toggler-icon,
+[data-mode="dark"] .navbar-light .navbar-toggler-icon {
+	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(236, 238, 240, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+[data-mode="dark"] .theme-toggle,
+[data-mode="dark"] .lang-switch__item.is-current {
+	color: var(--ink);
+}
+[data-mode="dark"] .lang-switch__item {
+	color: #8a9199;
+}
+[data-mode="dark"] .lang-switch__item + .lang-switch__item {
+	border-left-color: var(--line);
+}
+
+/* Buttons: inverted (light on dark) */
+[data-mode="dark"] .btn-primary {
+	color: var(--bg);
+	background-color: var(--ink);
+	border-color: var(--ink);
+}
+[data-mode="dark"] .btn-primary:hover,
+[data-mode="dark"] .btn-primary:focus {
+	color: var(--ink);
+	background-color: transparent;
+	border-color: var(--ink);
+}
+
+/* Section separators and education slashes */
+[data-mode="dark"] .section--border-bottom::after {
+	background-color: var(--line);
+}
+[data-mode="dark"] .education::before {
+	background-color: #22262c;
+}
+
+/* Contact card and form */
+[data-mode="dark"] .section--contact .container {
+	background-color: var(--surface);
+	box-shadow: 0 42px 34px -16px rgba(0, 0, 0, 0.6);
+}
+[data-mode="dark"] .section--contact {
+	background-image: none;
+}
+[data-mode="dark"] input,
+[data-mode="dark"] textarea {
+	background-color: transparent;
+	color: var(--ink);
+	border-bottom-color: var(--line);
+}
+[data-mode="dark"] input::placeholder,
+[data-mode="dark"] textarea::placeholder {
+	color: #8a9199;
+}
+
+/* Footer: already dark; lift it off the page background */
+[data-mode="dark"] .footer {
+	background-color: #0b0c0e;
+	border-top: 1px solid var(--line);
+}
+
+/* Logos drawn in black (Global ID) turn light in dark mode */
+[data-mode="dark"] .img-invert-dark {
+	filter: invert(1) hue-rotate(180deg);
+}
+
+/* Text selection */
+[data-mode="dark"] ::selection {
+	background-color: var(--accent);
+	color: #fff;
+}
+
+/* Smooth colour change when toggling, but not on first paint or for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+	body,
+	.header--sticky-triggered,
+	.section--contact .container,
+	.btn-primary {
+		transition: background-color 0.25s ease, color 0.25s ease;
+	}
+}
+
+/* Small phones: keep logo, switches and menu button on one line. */
+@media (max-width: 479.98px) {
+	.header .navbar-brand {
+		margin-right: 8px;
+	}
+	.header .navbar-brand span:first-child {
+		font-size: clamp(17px, 5.3vw, 24px);
+	}
+	.header-tools {
+		gap: 2px;
+	}
+	.lang-switch__item {
+		min-width: 30px;
+		padding: 0 4px;
+	}
+	.theme-toggle {
+		width: 34px;
+		height: 34px;
+	}
+	.header .navbar-toggler,
+	.header .navbar-toggler:not(.nav-link) {
+		margin-left: 2px;
+	}
+}
+@media (max-width: 359.98px) {
+	.header .navbar-brand span:first-child {
+		font-size: 15px;
+	}
+	.lang-switch__item {
+		min-width: 28px;
+	}
+}
+
+/* 992-1199px: the menu plus the switches only just fit, so tighten the spacing. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+	.header .navbar-brand {
+		margin-right: 8px;
+	}
+	.header .navbar .nav-item .nav-link {
+		padding-left: 5px;
+		padding-right: 5px;
+	}
+	.header-tools {
+		margin-left: 8px;
+		gap: 2px;
+	}
+	.lang-switch__item {
+		min-width: 32px;
+	}
+	.theme-toggle {
+		width: 36px;
+		height: 36px;
+	}
+}
+
+/* ---------- 3. Image reveal (classes set by js/site.js) ----------
+   An image loaded in time is revealed with its block, by the theme's own text animation.
+   One that arrives after its block has animated (slow connection) fades in instead. */
+.img-fade img.lozad:not(.is-loaded) {
+	opacity: 0;
+}
+.img-fade img.lozad.is-late {
+	animation: rad-fade-in 0.6s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+	.img-fade img.lozad.is-late {
+		animation: none;
+	}
+}

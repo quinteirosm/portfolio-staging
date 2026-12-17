@@ -1,0 +1,103 @@
+baseURL = "https://quinteirosm.github.io/portfolio/"
+theme = "raditian-free-hugo-theme"
+
+# One-page site: no blog, so no tag/category pages or RSS feeds
+disableKinds = ["taxonomy", "term", "RSS"]
+
+# Languages: English at the root, French under /fr/.
+# Page content lives in data/<lang>/homepage.yml, interface strings in i18n/<lang>.yaml.
+# Visitors arriving on the root are sent to their browser's language (see layouts/partials/head_custom.html).
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[languages]
+
+  [languages.en]
+  weight = 1
+  locale = "en"
+  label = "EN"
+
+    [languages.en.params]
+    jobTitle = "Media Engineer — Consulting & Development"
+    description = "Portfolio of Miguel Quinteiros, Media Engineer (HEIG-VD) working across development, requirements analysis and project management, based in Switzerland."
+    copyright = "© Miguel Quinteiros. All rights reserved."
+    switchLabel = "Show this page in English"
+
+    [[languages.en.menus.header]]
+    name = "About"
+    url = "#about"
+    weight = 1
+    [[languages.en.menus.header]]
+    name = "Education"
+    url = "#education"
+    weight = 2
+    [[languages.en.menus.header]]
+    name = "Experience"
+    url = "#experience"
+    weight = 3
+    [[languages.en.menus.header]]
+    name = "Portfolio"
+    url = "#portfolio"
+    weight = 4
+    [[languages.en.menus.header]]
+    name = "Contact"
+    url = "#contact"
+    weight = 5
+
+  [languages.fr]
+  weight = 2
+  locale = "fr-CH"
+  label = "FR"
+
+    [languages.fr.params]
+    jobTitle = "Ingénieur des médias — Conseil & développement"
+    description = "Portfolio de Miguel Quinteiros, ingénieur des médias (HEIG-VD) à l'aise entre le développement, l'analyse des besoins et la gestion de projet, basé en Suisse."
+    copyright = "© Miguel Quinteiros. Tous droits réservés."
+    switchLabel = "Afficher cette page en français"
+
+    [[languages.fr.menus.header]]
+    name = "À propos"
+    url = "#about"
+    weight = 1
+    [[languages.fr.menus.header]]
+    name = "Formation"
+    url = "#education"
+    weight = 2
+    [[languages.fr.menus.header]]
+    name = "Expérience"
+    url = "#experience"
+    weight = 3
+    [[languages.fr.menus.header]]
+    name = "Portfolio"
+    url = "#portfolio"
+    weight = 4
+    [[languages.fr.menus.header]]
+    name = "Contact"
+    url = "#contact"
+    weight = 5
+
+
+[params]
+
+  sections = ["showcase", "about", "education", "experience", "client-and-work", "testimonial", "contact", "newsletter"]
+
+  # Google Tag Manager container ID (e.g. "GTM-ABC1234"). Leave empty to load no tracking.
+  googleTagManagerID = ""
+
+  # SEO / link previews (LinkedIn, etc.)
+  author = "Miguel Quinteiros"
+
+  [params.logo]
+    text1 = "Miguel Quinteiros"
+
+  # Plugins
+  [params.plugins]
+
+    [[params.plugins.css]]
+    URL = "css/main.css"
+    [[params.plugins.css]]
+    URL = "css/rad-icons.css"
+    [[params.plugins.css]]
+    URL = "css/custom.css"
+    [[params.plugins.css]]
+    URL = "css/site.css"

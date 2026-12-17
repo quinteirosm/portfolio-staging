@@ -1,0 +1,26 @@
+{{- with (index hugo.Data site.Language.Lang).homepage.client_and_work -}}
+{{- if .enable -}}
+<section id="portfolio" class="section section--border-bottom">
+  <div class="container">
+    <h2 class="rad-animation-group rad-fade-down">{{ .title }}</h2>
+
+    {{- range $index, $work := .works }}
+    {{- /* Alternate the layout: text left / image right, then the reverse. */ -}}
+    {{- $textFirst := eq (mod $index 2) 0 }}
+    {{- $clip := cond $textFirst
+          (cond (eq (mod $index 4) 0) "img-clip-left-backward" "img-clip-left-forward")
+          (cond (eq (mod $index 4) 1) "img-clip-right-backward" "img-clip-right-forward") }}
+    <div class="row row--padded rad-animation-group rad-fade-down{{ if $textFirst }} flex-column-reverse flex-md-row{{ end }}">
+      {{- if $textFirst }}
+      {{ partial "work-text.html" $work }}
+      {{ partial "work-image.html" (dict "work" $work "clip" $clip) }}
+      {{- else }}
+      {{ partial "work-image.html" (dict "work" $work "clip" $clip) }}
+      {{ partial "work-text.html" $work }}
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end -}}
+{{- end -}}

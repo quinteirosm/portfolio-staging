@@ -1,0 +1,33 @@
+{{ if (index hugo.Data site.Language.Lang).homepage.about.enable }}
+<section class="section rad-animation-group" id="about">
+  <div class="container rad-fade-down">
+    <div class="row d-flex flex-column-reverse flex-md-row justify-content-around">
+      <div class="about__profile-picture col-12 col-md-6">
+        <img class="lozad img-responsive image-left-overflow"
+          src="data:image/gif;base64,R0lGODlhBwACAIAAAP///wAAACH5BAEAAAEALAAAAAAHAAIAAAIDjI9YADs="
+          data-src="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }}"
+          {{- with (index hugo.Data site.Language.Lang).homepage.about.image._2x }}
+          data-srcset="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }} 1x, {{ . | absURL }} 2x"
+          {{- end }}
+          width="800" height="800"
+          alt="Portrait of {{ site.Params.author }}" />
+      </div>
+      <div class="col-12 col-md-6 my-auto my-auto">
+        <h2>{{ (index hugo.Data site.Language.Lang).homepage.about.title }}</h2>
+        <p class="lead">
+          {{ (index hugo.Data site.Language.Lang).homepage.about.content | safeHTML }}
+        </p>
+        <div>
+          {{ range (index hugo.Data site.Language.Lang).homepage.about.buttons }}
+          <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
+                    <i class="{{ .icon }}"></i>
+                    {{ .btnText }}
+                    <i class="icon-arrow-right"></i>
+                </a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

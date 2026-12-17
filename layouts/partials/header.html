@@ -1,0 +1,52 @@
+<header class="header fixed-top rad-animation-group" id="header">
+  <div class="container rad-fade-in">
+    <nav class="navbar navbar-expand-lg navbar-light p-0">
+      <a class="navbar-brand" href="{{ site.Home.RelPermalink }}">
+        <span>{{ site.Params.logo.text1 }}</span>
+      </a>
+
+      {{- /* Language and colour-mode switches: always visible, also on mobile. */}}
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="{{ i18n "languageMenu" }}">
+          {{- range site.Home.AllTranslations }}
+          {{- if eq .Language.Lang site.Language.Lang }}
+          <span class="lang-switch__item is-current" aria-current="true">{{ .Language.Label }}</span>
+          {{- else }}
+          <a class="lang-switch__item" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"
+             data-lang="{{ .Language.Lang }}" title="{{ .Site.Params.switchLabel }}">{{ .Language.Label }}</a>
+          {{- end }}
+          {{- end }}
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{{ i18n "toggleTheme" }}" title="{{ i18n "toggleTheme" }}">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
+        </button>
+      </div>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarSupportedContent, #header"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-lg-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ site.Home.RelPermalink }}">{{ i18n "home" | upper }}</a>
+          </li>
+          {{- range site.Menus.header }}
+          <li class="nav-item">
+            <a data-scroll class="nav-link" href="{{ .URL }}">{{ .Name | upper }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,19 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__left">
+      <div class="footer__copy">{{ site.Params.copyright }}</div>
+    </div>
+    <div class="footer__links">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ site.Home.RelPermalink }}">{{ i18n "home" | upper }}</a>
+        </li>
+        {{- range site.Menus.header }}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ .URL }}">{{ .Name | upper }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</footer>

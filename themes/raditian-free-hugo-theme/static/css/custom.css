@@ -1,0 +1,40 @@
+/* You can customize theme styles here */
+
+@media (min-width: 1200px) {
+	.section div[class*="col-"] img.image-left-overflow {
+		margin-left: 0px;
+	}
+
+	.section div[class*="col-"] img {
+		max-height: 430px;
+	}
+
+	.header .navbar .nav-item .nav-link {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+}
+
+.btn {
+	margin: 1px;
+}
+/* Profile picture: never wider than its column, keep its ratio */
+#about .about__profile-picture img {
+	display: block;
+	/* width/height auto keep the square ratio when the theme's 430px max-height applies */
+	width: auto;
+	max-width: 100%;
+	height: auto;
+}
+/* Align the photo with the rest of the content instead of the theme's negative "overflow" margin */
+.section div[class*="col-"] img.image-left-overflow {
+	margin-left: 0;
+}
+@media (max-width: 767px) {
+	/* The theme widens this column past the screen on mobile: centre the photo
+	   and keep the same 24px side margins as the text. */
+	#about .about__profile-picture img {
+		max-width: calc(100vw - 48px);
+		margin: 0 auto;
+	}
+}

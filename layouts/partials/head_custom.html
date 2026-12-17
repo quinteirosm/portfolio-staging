@@ -1,0 +1,75 @@
+{{- $title := (index hugo.Data site.Language.Lang).homepage.head.title -}}
+{{- $description := site.Params.description -}}
+{{- $image := site.Params.ogImage | default "img/who-am-i/my-picture.png" | absURL -}}
+<meta name="description" content="{{ $description }}" />
+<meta name="author" content="{{ site.Params.author }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
+{{- /* Test copies (staging) set HUGO_PARAMS_NOINDEX=true so search engines skip them. */}}
+{{- if site.Params.noindex }}
+<meta name="robots" content="noindex, nofollow" />
+{{- end }}
+
+<!-- Language versions of this page (also read by the language script below) -->
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" data-lang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
+{{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ hugo.Sites.Default.Home.Permalink }}" />
+
+<script>
+  /* Runs before the page is drawn, so the visitor never sees the wrong colours or language. */
+  (function () {
+    var root = document.documentElement;
+    function saved(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+
+    // Colour mode: the visitor's choice, otherwise their system setting.
+    var mode = saved("mode");
+    if (mode !== "dark" && mode !== "light") {
+      mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.setAttribute("data-mode", mode);
+
+    // Language: the visitor's choice, otherwise (only on the default-language page) the first
+    // French or English language in their browser settings, and English for everyone else.
+    var current = "{{ site.Language.Lang }}";
+    var wanted = saved("lang");
+    if (!wanted) {
+      if (current !== "{{ hugo.Sites.Default.Language.Lang }}") return;
+      wanted = "en";
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < langs.length; i++) {
+        var code = String(langs[i]).slice(0, 2).toLowerCase();
+        if (code === "fr" || code === "en") { wanted = code; break; }
+      }
+    }
+    if (wanted === current) return;
+    var target = document.querySelector('link[rel="alternate"][data-lang="' + wanted + '"]');
+    if (target) window.location.replace(target.href + window.location.hash);
+  })();
+</script>
+
+<!-- Open Graph (LinkedIn, Slack, WhatsApp…) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="{{ $image }}" />
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $description }}" />
+<meta name="twitter:image" content="{{ $image }}" />
+
+<!-- Structured data: lets search engines identify the page owner -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.Params.author }},
+  "url": {{ site.Home.Permalink }},
+  "image": {{ $image }},
+  "jobTitle": {{ site.Params.jobTitle }},
+  "sameAs": [{{ range $i, $b := (index hugo.Data site.Language.Lang).homepage.about.buttons }}{{ if $i }}, {{ end }}{{ $b.URL }}{{ end }}]
+}
+</script>
