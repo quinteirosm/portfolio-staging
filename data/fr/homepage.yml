@@ -23,7 +23,7 @@ about:
  content: "Je travaille à la croisée du développement, de l'analyse des besoins et de la gestion de projet. Quel que soit le rôle, mon objectif est de créer des expériences immersives et agréables.<br>
  L'accessibilité et la facilité d'utilisation doivent toujours rester au centre : designers et développeurs ne doivent jamais oublier que ce sont des personnes qui utilisent les interfaces.<br><br>
  Mes centres d'intérêt sont la musique, l'art, la culture et les nouvelles technologies. Pendant mon temps libre, j'aime passer du temps avec ma famille et mes amis."
- buttons :
+ buttons:
   - icon: "icon-linkedin-fill"
     btnText: "LinkedIn"
     URL: "https://www.linkedin.com/in/quinteirosmiguel/"
