@@ -180,17 +180,13 @@ html[data-mode="dark"] body {
 	background-color: var(--ink);
 	border-color: var(--ink);
 }
-[data-mode="dark"] .btn-primary:hover,
 [data-mode="dark"] .btn-primary:focus {
-	color: var(--ink);
-	background-color: transparent;
+	color: var(--bg);
+	background-color: var(--ink);
 	border-color: var(--ink);
 }
 
 /* Education slashes */
-[data-mode="dark"] .education::before {
-	background-color: #22262c;
-}
 
 /* Contact card and form */
 [data-mode="dark"] .section--contact .container {
@@ -385,4 +381,94 @@ section[id] {
 }
 .four-o-four .container {
 	width: 100%;
+}
+
+/* ---------- 10. User-testing round (Dec. 2026) ---------- */
+
+/* Hero: text and button centred (there is no image beside it any more) */
+.rad-showcase .container {
+	text-align: center;
+}
+.rad-showcase .lead {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Profile photo on an accent background (the PNG is a transparent cut-out) */
+#about .about__profile-picture img {
+	background-color: var(--accent, #ff6157);
+	border-radius: 24px;
+}
+
+/* Buttons: a little less inner padding, spacing between neighbours,
+   accent colour on hover / press (black text: white on this coral is too faint to read). */
+.btn {
+	margin: 0;
+	padding: 12px 14px;
+}
+.btn-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+/* An icon after the text (GitHub, like the arrow) gets its space on the left */
+.btn [class^="icon-"]:last-child:not(:first-child) {
+	margin-left: 8px;
+	margin-right: 0;
+}
+.btn-primary:hover,
+.btn-primary:not(:disabled):not(.disabled):active,
+[data-mode="dark"] .btn-primary:hover,
+[data-mode="dark"] .btn-primary:not(:disabled):not(.disabled):active {
+	color: #000;
+	background-color: var(--accent, #ff6157);
+	border-color: var(--accent, #ff6157);
+}
+
+/* Education: accent-tinted slashes, more room between the three columns */
+.education::before {
+	background-color: rgba(255, 97, 87, 0.14);
+}
+[data-mode="dark"] .education::before {
+	background-color: rgba(255, 97, 87, 0.16);
+}
+@media (min-width: 768px) {
+	#education .education {
+		padding-right: 24px;
+	}
+}
+
+/* Portfolio: text, image and buttons are grid cells (layouts/partials/client-and-work.html).
+   The image is centred on the text only; on phones it comes first. */
+.section .row.work {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: "image" "text" "buttons";
+	align-items: start;
+}
+.work > [class*="col-"] {
+	max-width: none;
+	width: auto;
+}
+.work__text { grid-area: text; margin-top: 24px; }
+.work__image { grid-area: image; text-align: center; }
+.work__buttons { grid-area: buttons; margin-top: 8px; }
+@media (min-width: 768px) {
+	.section .row.work--text-first {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		grid-template-areas: "text image" "buttons .";
+	}
+	.section .row.work--image-first {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		grid-template-areas: "image text" ". buttons";
+	}
+	.work__text { margin-top: 0; }
+	.work__image { align-self: center; }
+	.work--text-first .work__image { text-align: right; }
+	.work--image-first .work__image { text-align: left; }
+}
+
+/* Contact: e-mail, LinkedIn and region in the right-hand column */
+.contact__info span a {
+	word-break: break-word;
 }

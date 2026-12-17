@@ -5,18 +5,21 @@
     <h2 class="rad-animation-group rad-fade-down">{{ .title }}</h2>
 
     {{- range $index, $work := .works }}
-    {{- /* Alternate the layout: text left / image right, then the reverse. */ -}}
-    {{- $textFirst := eq (mod $index 2) 0 }}
-    {{- $clip := cond $textFirst
-          (cond (eq (mod $index 4) 0) "img-clip-left-backward" "img-clip-left-forward")
-          (cond (eq (mod $index 4) 1) "img-clip-right-backward" "img-clip-right-forward") }}
-    <div class="row row--padded rad-animation-group rad-fade-down{{ if $textFirst }} flex-column-reverse flex-md-row{{ end }}">
-      {{- if $textFirst }}
+    {{- /* Alternate the layout: text left / image right, then the reverse.
+           Text, image and buttons are separate cells of a grid (css/site.css, "Portfolio"):
+           the image is centred on the text only, and the buttons sit under the text. */ -}}
+    <div class="row row--padded work {{ if eq (mod $index 2) 0 }}work--text-first{{ else }}work--image-first{{ end }} rad-animation-group rad-fade-down">
       {{ partial "work-text.html" $work }}
-      {{ partial "work-image.html" (dict "work" $work "clip" $clip) }}
-      {{- else }}
-      {{ partial "work-image.html" (dict "work" $work "clip" $clip) }}
-      {{ partial "work-text.html" $work }}
+      {{ partial "work-image.html" (dict "work" $work) }}
+      {{- with $work.buttons }}
+      <div class="col-12 work__buttons btn-row">
+        {{- range . }}
+        <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
+          {{ .btnText }}
+          <i class="{{ .icon | default "icon-arrow-right" }}"></i>
+        </a>
+        {{- end }}
+      </div>
       {{- end }}
     </div>
     {{- end }}

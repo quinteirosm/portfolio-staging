@@ -17,7 +17,7 @@
         <p class="lead">
           {{ (index hugo.Data site.Language.Lang).homepage.about.content | safeHTML }}
         </p>
-        <div>
+        <div class="btn-row">
           {{ range (index hugo.Data site.Language.Lang).homepage.about.buttons }}
           <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
                     <i class="{{ .icon }}"></i>

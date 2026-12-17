@@ -7,14 +7,16 @@
                 <p class="lead">
                     {{ (index hugo.Data site.Language.Lang).homepage.experience.description }}
                 </p>
+                <div class="btn-row">
                 {{ range (index hugo.Data site.Language.Lang).homepage.experience.buttons }}
                 <a href="{{ .URL | absURL }}" class="btn btn-primary"
-                            target="_blank">
+                            target="_blank" rel="noopener">
                             <i class="{{ .icon }}"></i>
                             {{ .btnText }}
                             <i class="icon-arrow-right"></i>
                         </a>
                 {{ end }}
+                </div>
             </div>
 
             <div class="col-12 col-sm-6 mt-5 mt-sm-0">

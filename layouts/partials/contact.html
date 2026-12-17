@@ -82,6 +82,14 @@
                     <h4>{{ $c.address.title }}</h4>
                     <span>{{ . | safeHTML }}</span>
                     {{- end }}{{ end }}
+                    {{- with $c.linkedin }}{{ with .URL }}
+                    <h4>{{ $c.linkedin.title }}</h4>
+                    <span><a href="{{ . }}" target="_blank" rel="noopener">{{ $c.linkedin.label }}</a></span>
+                    {{- end }}{{ end }}
+                    {{- with $c.region }}{{ with .value }}
+                    <h4>{{ $c.region.title }}</h4>
+                    <span>{{ . }}</span>
+                    {{- end }}{{ end }}
                 </div>
             </div>
         </div>

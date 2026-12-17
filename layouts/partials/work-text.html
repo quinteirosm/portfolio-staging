@@ -1,4 +1,4 @@
-<div class="col-12 col-md-7 mt-4 mt-md-0 my-md-auto">
+<div class="col-12 work__text">
   <h3>{{ .title }}</h3>
   {{- /* The description is written with <br> line breaks (context, Role, Stack): each part becomes
          its own paragraph, spaced by half a line (see .work__desc in css/site.css). */}}
@@ -9,10 +9,4 @@
     {{- end }}
     {{- end }}
   </div>
-  {{- range .buttons }}
-  <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
-    {{ .btnText }}
-    <i class="{{ .icon | default "icon-arrow-right" }}"></i>
-  </a>
-  {{- end }}
 </div>
