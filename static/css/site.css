@@ -452,14 +452,14 @@ section[id] {
 	word-break: break-word;
 }
 
-/* ---------- 12. Header: burger menu below 1100px, full menu on one row from 1100px ----------
+/* ---------- 12. Header: burger menu below 1080px, full menu on one row from 1080px ----------
    Every iPad in portrait (744-834px) gets the burger; iPads in landscape (1133-1366px) and
    laptops get the full menu. The name keeps its large-screen size everywhere from 768px.
    From 1200px the theme and navbar-expand-xl already lay the menu out on one row. */
 
-/* 992-1099px: the theme styles the menu as a desktop bar from 992px, but here it is the
+/* 992-1079px: the theme styles the menu as a desktop bar from 992px, but here it is the
    collapsed (burger) menu, so it must look like the mobile menu again. */
-@media (min-width: 992px) and (max-width: 1099.98px) {
+@media (min-width: 992px) and (max-width: 1079.98px) {
 	.header .navbar-nav {
 		flex-direction: column;
 		align-self: auto;
@@ -486,9 +486,9 @@ section[id] {
 	}
 }
 
-/* 1100-1199px: full menu on the same row as the name, links a little closer (10px, 20px from 1200px).
+/* 1080-1199px: full menu on the same row as the name, links a little closer (10px, 20px from 1200px).
    The page container is only 960px wide here, so the header uses the full width. */
-@media (min-width: 1100px) and (max-width: 1199.98px) {
+@media (min-width: 1080px) and (max-width: 1199.98px) {
 	.header > .container,
 	.header .container {
 		max-width: none;
@@ -542,8 +542,8 @@ section[id] {
 		margin: 0;
 	}
 }
-/* Collapsed (burger) menu, below 1100px, in dark mode: visible separators between the links */
-@media (max-width: 1099.98px) {
+/* Collapsed (burger) menu, below 1080px, in dark mode: visible separators between the links */
+@media (max-width: 1079.98px) {
 	[data-mode="dark"] .header .navbar .nav-item,
 	[data-mode="dark"] .header .navbar .nav-item:first-child {
 		border-color: var(--line);
