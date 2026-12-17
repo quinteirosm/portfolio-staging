@@ -122,7 +122,7 @@ client_and_work:
        btnText: "API repository"
        URL: "https://github.com/Tupidix/DogWalkAPI"
      - icon: "icon-github-line"
-       btnText: "App repository"
+       btnText: "App repository (FR)"
        URL: "https://github.com/Tupidix/DogWalkAPP"
     image:
       x: "img/works/DogWalk.png"
@@ -132,7 +132,7 @@ client_and_work:
     description: "Articles on technology watch and how to apply it, written for the technology watch course and published as a static site. This is the project where I discovered Hugo, the generator this portfolio is built with.<br><br><b>Role:</b> Research, writing and site setup.<br><b>Stack:</b> Hugo, Markdown, GitHub Pages."
     buttons:
      - icon: "icon-arrow-right"
-       btnText: "Website"
+       btnText: "Website (FR)"
        URL: "https://quinteirosm.github.io/LabVeilTec/"
     image:
       x: "img/works/LabVeilTec.png"
@@ -142,7 +142,7 @@ client_and_work:
     description: "A web app for the radio Couleur3 to make listening more interactive. Started at the RTS Hackdays 2023, where our team won 3rd prize, then developed further as our 4th-semester project at HEIG-VD.<br><br><b>Role:</b> Project management and full-stack development.<br><b>Stack:</b> Laravel, Vue.js, Bootstrap, Pusher (real-time)."
     buttons:
      - icon: "icon-github-line"
-       btnText: "GitHub repository"
+       btnText: "GitHub repository (FR)"
        URL: "https://github.com/loicfontaine/FlopV2"
      - icon: "icon-arrow-right"
        btnText: "Read the report (FR)"
@@ -155,10 +155,10 @@ client_and_work:
     description: "A data visualisation website comparing the sleep of two people, one of whom has sleep apnea. Built in a team of 2 for the D3.js course (2nd year).<br><br><b>Role:</b> Data processing and front-end support.<br><b>Stack:</b> D3.js, JavaScript, Vite, Netlify."
     buttons:
      - icon: "icon-github-line"
-       btnText: "GitHub repository"
+       btnText: "GitHub repository (FR)"
        URL: "https://github.com/quinteirosm/visualdon-projet-sommeil"
      - icon: "icon-arrow-right"
-       btnText: "Website"
+       btnText: "Website (FR)"
        URL: "https://sleepcompare.netlify.app/"
     image:
       x: "img/works/SleepCompare.png"
