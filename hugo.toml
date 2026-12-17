@@ -1,5 +1,7 @@
 baseURL = "https://quinteirosm.github.io/portfolio/"
 theme = "raditian-free-hugo-theme"
+# robots.txt is built from layouts/robots.txt (crawler rules from params.protection)
+enableRobotsTXT = true
 
 # One-page site: no blog, so no tag/category pages or RSS feeds
 disableKinds = ["taxonomy", "term", "RSS"]
@@ -89,6 +91,19 @@ defaultContentLanguageInSubdir = false
 
   [params.logo]
     text1 = "Miguel Quinteiros"
+
+  # Protection against scraping. These are requests that well-behaved crawlers honour;
+  # nothing on a public static site can stop a scraper that ignores them.
+  [params.protection]
+    # Ask AI crawlers not to collect the site for training or answers:
+    # robots.txt rules plus "noai" and TDM-reservation tags in every page.
+    blockAI = true
+    # Ask SEO and data-mining crawlers (not search engines) to stay away, in robots.txt.
+    blockScrapers = true
+    # Keep the e-mail address out of the HTML source: it is put together in the visitor's browser.
+    hideEmail = true
+    aiCrawlers = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Meta-ExternalAgent", "Meta-ExternalFetcher", "FacebookBot", "Amazonbot", "cohere-ai", "cohere-training-data-crawler", "MistralAI-User", "DuckAssistBot", "AI2Bot", "Ai2Bot-Dolma", "Diffbot", "Timpibot", "YouBot", "ImagesiftBot", "img2dataset", "Omgilibot", "Webzio-Extended", "PanguBot", "Kangaroo Bot"]
+    scrapers = ["AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "SeekportBot", "Scrapy", "magpie-crawler"]
 
   # Plugins
   [params.plugins]

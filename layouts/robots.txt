@@ -1,0 +1,27 @@
+# robots.txt for {{ site.Params.author }}'s portfolio
+{{- $p := site.Params.protection -}}
+{{- if site.Params.noindex -}}
+# Test copy of the site: no crawler should index it.
+User-agent: *
+Disallow: /
+{{- else -}}
+{{- if and $p $p.blockAI }}
+# AI crawlers: this site may not be collected for AI training or AI answers.
+{{- range $p.aiCrawlers }}
+User-agent: {{ . }}
+{{- end }}
+Disallow: /
+{{ end -}}
+{{- if and $p $p.blockScrapers }}
+# SEO and data-mining crawlers.
+{{- range $p.scrapers }}
+User-agent: {{ . }}
+{{- end }}
+Disallow: /
+{{ end }}
+# Search engines and everyone else.
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- end }}

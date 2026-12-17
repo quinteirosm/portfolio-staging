@@ -305,3 +305,12 @@ html[data-mode="dark"] body {
 		animation: none;
 	}
 }
+
+/* ---------- 4. Contact form honeypot (see layouts/partials/contact.html) ---------- */
+.contact__honey {
+	position: absolute !important;
+	left: -10000px !important;
+	width: 1px !important;
+	height: 1px !important;
+	opacity: 0 !important;
+}

@@ -8,6 +8,11 @@
 {{- if site.Params.noindex }}
 <meta name="robots" content="noindex, nofollow" />
 {{- end }}
+{{- with site.Params.protection }}{{ if .blockAI }}
+<!-- Opt out of AI training and text-and-data mining (EU DSM Directive, art. 4; TDMRep) -->
+<meta name="robots" content="noai, noimageai" />
+<meta name="tdm-reservation" content="1" />
+{{- end }}{{ end }}
 
 <!-- Language versions of this page (also read by the language script below) -->
 {{- range .AllTranslations }}

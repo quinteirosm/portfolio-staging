@@ -185,7 +185,7 @@ contact:
   message: "Votre message"
  email:
   title: "E-mail"
-  email: '<a href="mailto:quinteiros.m@ik.me">quinteiros.m@ik.me</a>'
+  address: "quinteiros.m@ik.me"
  button:
   icon: "icon-mail-fill"
   btnText: "Envoyer"

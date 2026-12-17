@@ -1,0 +1,72 @@
+{{- /* Override of the theme's contact section: e-mail address kept out of the HTML source
+       (params.protection.hideEmail) and a honeypot field against form spam bots. */ -}}
+{{- $c := (index hugo.Data site.Language.Lang).homepage.contact -}}
+{{- $hide := and site.Params.protection site.Params.protection.hideEmail -}}
+{{ if $c.enable }}
+<section id="contact" class="section section--contact pt-0">
+    <div class="container">
+        <div class="contact">
+            <h2>{{ $c.title }}</h2>
+            <div class="row pt-2">
+                <div class="col-12 col-lg-7">
+                    <form {{ if $hide }}action="#contact" data-action="{{ $c.form.action | base64Encode }}"{{ else }}action="{{ $c.form.action }}"{{ end }} method="{{ $c.form.method }}">
+                        <div class="row">
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="name" id="full_name" autocomplete="name"
+                                       placeholder="{{ $c.form.full_name }}"/>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="email" name="email" id="email" autocomplete="email"
+                                       placeholder="{{ $c.form.email }}"/>
+                            </div>
+                        </div>
+                        <div class="row pt-4">
+                            <div class="col-12">
+                                <input type="text" name="subject" id="subject"
+                                       placeholder="{{ $c.form.subject }}"/>
+                            </div>
+                        </div>
+                        <div class="row pt-4">
+                            <div class="col-12">
+                                <textarea name="message" id="message"
+                                          cols="30" rows="3" placeholder="{{ $c.form.message }}"></textarea>
+                            </div>
+                        </div>
+                        <div class="row pt-4">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="{{ $c.button.icon }}"></i>
+                                    {{ $c.button.btnText }}
+                                </button>
+                            </div>
+                        </div>
+                        <input type="hidden" name="_next" value="{{ site.Home.Permalink }}">
+                        <input type="hidden" name="_captcha" value="true">
+                        <input type="hidden" name="_template" value="box">
+                        {{- /* Honeypot: hidden from people, filled in by spam bots; FormSubmit drops those messages. */}}
+                        <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    </form>
+                </div>
+                <div class="col-12 col-lg-5 contact__info">
+                    {{- with $c.phone }}{{ with .number }}
+                    <h4>{{ $c.phone.title }}</h4>
+                    <span>{{ . }}</span>
+                    {{- end }}{{ end }}
+                    {{- with $c.email }}{{ with .address }}
+                    <h4>{{ $c.email.title }}</h4>
+                    {{- if $hide }}
+                    <span><a class="js-email" data-e="{{ . | base64Encode }}" href="#contact"><noscript>{{ replace . "@" " [at] " }}</noscript></a></span>
+                    {{- else }}
+                    <span><a href="mailto:{{ . }}">{{ . }}</a></span>
+                    {{- end }}
+                    {{- end }}{{ end }}
+                    {{- with $c.address }}{{ with .address }}
+                    <h4>{{ $c.address.title }}</h4>
+                    <span>{{ . | safeHTML }}</span>
+                    {{- end }}{{ end }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}

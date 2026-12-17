@@ -46,6 +46,20 @@
     if (lazy[j].complete && lazy[j].naturalWidth > 0) reveal(lazy[j]);
   }
 
+  // E-mail address and form endpoint are stored encoded in the HTML (params.protection.hideEmail)
+  // and only put together here, in the visitor's browser.
+  function decode(v) { try { return window.atob(v); } catch (e) { return ""; } }
+  var mails = document.querySelectorAll("a.js-email[data-e]");
+  for (var k = 0; k < mails.length; k++) {
+    var address = decode(mails[k].getAttribute("data-e"));
+    if (address) { mails[k].href = "mailto:" + address; mails[k].textContent = address; }
+  }
+  var forms = document.querySelectorAll("form[data-action]");
+  for (var f = 0; f < forms.length; f++) {
+    var action = decode(forms[f].getAttribute("data-action"));
+    if (action) forms[f].setAttribute("action", action);
+  }
+
   // Remember an explicit language choice so the browser-language redirect no longer applies.
   var links = document.querySelectorAll(".lang-switch a[data-lang]");
   for (var i = 0; i < links.length; i++) {
