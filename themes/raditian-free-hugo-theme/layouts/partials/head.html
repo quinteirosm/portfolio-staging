@@ -217,4 +217,6 @@
 {{ range .Site.Params.plugins.css }}
 <link rel="stylesheet" href="{{ .URL | absURL }}" />
 {{ end }}
-<link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | absURL }}" />
+<link rel="icon" href="{{ "favicon.ico" | absURL }}" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}" />
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}" />

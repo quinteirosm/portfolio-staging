@@ -472,3 +472,53 @@ section[id] {
 .contact__info span a {
 	word-break: break-word;
 }
+
+/* ---------- 11. Logo in the header: hand-drawn M before the name; M only on small phones ---------- */
+.header .navbar-brand {
+	flex-direction: row;
+	align-items: center;
+}
+.header .navbar-brand .brand-logo {
+	order: -1;
+	display: block;
+	height: 34px;
+	width: auto;
+	margin-right: 8px;
+	color: #e93e34;
+	fill: currentColor;
+	flex-shrink: 0;
+}
+[data-mode="dark"] .header .navbar-brand .brand-logo {
+	color: var(--accent);
+}
+@media (max-width: 479.98px) {
+	/* The name stays in the page for screen readers and search engines, but only the M is drawn. */
+	.header .navbar-brand .brand-name {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.header .navbar-brand .brand-logo {
+		height: 38px;
+		margin-right: 0;
+	}
+}
+/* 992-1199px: logo + name + full menu + switches only fit if everything is a little tighter. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+	.header .navbar-brand span:first-child {
+		font-size: 21px;
+		letter-spacing: -0.8px;
+	}
+	.header .navbar-brand .brand-logo {
+		height: 28px;
+		margin-right: 6px;
+	}
+	.header .navbar .nav-item .nav-link {
+		font-size: 12.5px;
+		padding-left: 4px;
+		padding-right: 4px;
+	}
+}

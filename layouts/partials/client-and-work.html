@@ -15,8 +15,11 @@
       <div class="col-12 work__buttons btn-row">
         {{- range . }}
         <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
+          {{- with .icon }}{{ if ne . "icon-arrow-right" }}
+          <i class="{{ . }}"></i>
+          {{- end }}{{ end }}
           {{ .btnText }}
-          <i class="{{ .icon | default "icon-arrow-right" }}"></i>
+          <i class="icon-arrow-right"></i>
         </a>
         {{- end }}
       </div>
