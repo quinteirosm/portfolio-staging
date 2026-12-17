@@ -314,3 +314,15 @@ html[data-mode="dark"] body {
 	height: 1px !important;
 	opacity: 0 !important;
 }
+.contact__sent {
+	margin-bottom: 24px;
+	padding: 14px 18px;
+	border-left: 3px solid #1f9d55;
+	background: #eaf6ef;
+	color: #14532d;
+	font-weight: 600;
+}
+[data-mode="dark"] .contact__sent {
+	background: #16261d;
+	color: #b7e4c7;
+}

@@ -2,6 +2,7 @@
        (params.protection.hideEmail) and a honeypot field against form spam bots. */ -}}
 {{- $c := (index hugo.Data site.Language.Lang).homepage.contact -}}
 {{- $hide := and site.Params.protection site.Params.protection.hideEmail -}}
+{{- $w3f := "" }}{{ with site.Params.contactForm }}{{ $w3f = .web3formsKey }}{{ end -}}
 {{ if $c.enable }}
 <section id="contact" class="section section--contact pt-0">
     <div class="container">
@@ -9,14 +10,19 @@
             <h2>{{ $c.title }}</h2>
             <div class="row pt-2">
                 <div class="col-12 col-lg-7">
+                    <p class="contact__sent" role="status" hidden>{{ i18n "formSent" }}</p>
+                    {{- if $w3f }}
+                    <form action="https://api.web3forms.com/submit" method="POST">
+                    {{- else }}
                     <form {{ if $hide }}action="#contact" data-action="{{ $c.form.action | base64Encode }}"{{ else }}action="{{ $c.form.action }}"{{ end }} method="{{ $c.form.method }}">
+                    {{- end }}
                         <div class="row">
                             <div class="col-12 col-sm-6">
                                 <input type="text" name="name" id="full_name" autocomplete="name"
                                        placeholder="{{ $c.form.full_name }}"/>
                             </div>
                             <div class="col-12 col-sm-6">
-                                <input type="email" name="email" id="email" autocomplete="email"
+                                <input type="email" name="email" id="email" autocomplete="email" required
                                        placeholder="{{ $c.form.email }}"/>
                             </div>
                         </div>
@@ -28,7 +34,7 @@
                         </div>
                         <div class="row pt-4">
                             <div class="col-12">
-                                <textarea name="message" id="message"
+                                <textarea name="message" id="message" required
                                           cols="30" rows="3" placeholder="{{ $c.form.message }}"></textarea>
                             </div>
                         </div>
@@ -40,11 +46,19 @@
                                 </button>
                             </div>
                         </div>
-                        <input type="hidden" name="_next" value="{{ site.Home.Permalink }}">
+                        {{- if $w3f }}
+                        <input type="hidden" name="access_key" value="{{ $w3f }}">
+                        <input type="hidden" name="from_name" value="{{ i18n "formMailSubject" }} ({{ site.Language.Label }})">
+                        <input type="hidden" name="redirect" value="{{ site.Home.Permalink }}?sent=1#contact">
+                        {{- /* Honeypot: hidden from people, ticked by spam bots; Web3Forms drops those messages. */}}
+                        <input type="checkbox" name="botcheck" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        {{- else }}
+                        <input type="hidden" name="_next" value="{{ site.Home.Permalink }}?sent=1#contact">
                         <input type="hidden" name="_captcha" value="true">
                         <input type="hidden" name="_template" value="box">
                         {{- /* Honeypot: hidden from people, filled in by spam bots; FormSubmit drops those messages. */}}
                         <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        {{- end }}
                     </form>
                 </div>
                 <div class="col-12 col-lg-5 contact__info">

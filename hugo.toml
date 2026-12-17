@@ -92,6 +92,12 @@ defaultContentLanguageInSubdir = false
   [params.logo]
     text1 = "Miguel Quinteiros"
 
+  # Contact form. With a Web3Forms access key (https://web3forms.com, free, the key is meant to be
+  # public) the form posts there and the e-mail address never appears in the page.
+  # Left empty, the form falls back to the FormSubmit address in data/*/homepage.yml.
+  [params.contactForm]
+    web3formsKey = ""
+
   # Protection against scraping. These are requests that well-behaved crawlers honour;
   # nothing on a public static site can stop a scraper that ignores them.
   [params.protection]

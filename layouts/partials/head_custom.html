@@ -48,7 +48,7 @@
     }
     if (wanted === current) return;
     var target = document.querySelector('link[rel="alternate"][data-lang="' + wanted + '"]');
-    if (target) window.location.replace(target.href + window.location.hash);
+    if (target) window.location.replace(target.href + window.location.search + window.location.hash);
   })();
 </script>
 

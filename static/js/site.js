@@ -60,6 +60,15 @@
     if (action) forms[f].setAttribute("action", action);
   }
 
+  // Back from the form service (?sent=1): show the confirmation and clean the address bar.
+  if (/[?&]sent=1(&|$)/.test(window.location.search)) {
+    var sent = document.querySelector(".contact__sent");
+    if (sent) sent.hidden = false;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+  }
+
   // Remember an explicit language choice so the browser-language redirect no longer applies.
   var links = document.querySelectorAll(".lang-switch a[data-lang]");
   for (var i = 0; i < links.length; i++) {
