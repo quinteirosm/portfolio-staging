@@ -221,7 +221,8 @@
   // Menu links scroll smoothly (theme's smooth-scroll). Images that load during the scroll make the
   // page longer, so the scroll can stop short of its section: once it stops, settle on the section.
   function settle(anchor, tries) {
-    var gap = anchor.getBoundingClientRect().top;
+    var margin = parseFloat(window.getComputedStyle(anchor).scrollMarginTop) || 0;
+    var gap = anchor.getBoundingClientRect().top - margin;
     if (Math.abs(gap) <= 2 || tries <= 0) return;
     window.scrollTo({ top: window.pageYOffset + gap, behavior: "smooth" });
     window.setTimeout(function () { settle(anchor, tries - 1); }, 900);

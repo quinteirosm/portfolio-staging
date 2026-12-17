@@ -46,7 +46,12 @@
   })(this);
 </script>
 <script>
-  const scroll = new SmoothScroll('a[href*="#"]');
+  // Stop each section just under the sticky header (scroll-margin-top in css/site.css).
+  const scroll = new SmoothScroll('a[href*="#"]', {
+    offset: function (anchor) {
+      return anchor && anchor.nodeType === 1 ? parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0 : 0;
+    }
+  });
     $('a.nav-link').on('click', () => {
       const navbar = $('.navbar-collapse');
       if (navbar && navbar.hasClass('show')) {

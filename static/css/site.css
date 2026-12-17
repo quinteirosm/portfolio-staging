@@ -342,3 +342,16 @@ html[data-mode="dark"] body {
 .work__desc p.lead + p.lead {
 	margin-top: 0.5em;
 }
+
+/* ---------- 6. Landing on a section ----------
+   Menu links (and #section addresses) stop with the section's top edge just under the sticky
+   header (its compact height), so the section's own spacing shows and the block above does not.
+   js/site.js and the smooth-scroll setup in base-foot.html read this value. */
+section[id] {
+	scroll-margin-top: 51px;
+}
+@media (min-width: 768px) {
+	section[id] {
+		scroll-margin-top: 69px;
+	}
+}
