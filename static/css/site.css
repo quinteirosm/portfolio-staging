@@ -649,11 +649,11 @@ section[id] {
 }
 
 /* ---------- 17. Hero ----------
-   Height: as in the theme from 992px (870px); below, most of the screen (up to 760px).
-   The text sits on the optical centre of the space below the header: its middle is at 40% from
-   the top of that space (60% from the bottom). The two spacers share the free space 2:3
-   (their bases follow the same 2:3 ratio, so it stays exact), and the content is raised by
-   10% of its own height so that its middle, not its top, lands on that line. */
+   Height: 80% of the screen (more if the content needs it).
+   The text sits a little above the middle of the space below the header: its middle is at 55%
+   from the bottom of that space (45% from the top). The two spacers share the free space 9:11
+   (their bases follow the same ratio, so it stays exact), and the content is raised by
+   5% of its own height so that its middle, not its top, lands on that line. */
 :root { --header-h: 64px; }
 @media (min-width: 768px) { :root { --header-h: 79px; } }
 @media (min-width: 992px) { :root { --header-h: 94px; } }
@@ -668,18 +668,20 @@ section[id] {
 	content: "";
 	display: block;
 }
-.rad-showcase::before { flex: 2 1 80px; }
-.rad-showcase::after { flex: 3 1 120px; }
+.rad-showcase::before { flex: 9 1 54px; }
+.rad-showcase::after { flex: 11 1 66px; }
 .rad-showcase > .container {
-	translate: 0 -10%;
+	translate: 0 -5%;
 }
-@media (max-width: 991.98px) {
-	.rad-showcase {
-		min-height: min(100svh, 760px);
-	}
+.rad-showcase,
+.rad-showcase + section {
+	margin-top: 0;
 }
-@media (min-width: 992px) {
+/* Same specificity as the theme's 992px/1200px rules, so placed in a media query to come after them */
+@media all {
 	.rad-showcase {
+		min-height: 80vh;
+		min-height: 80svh;
 		padding-top: var(--header-h);
 	}
 }
