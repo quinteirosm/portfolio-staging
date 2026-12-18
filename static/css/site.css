@@ -636,3 +636,14 @@ section[id] {
 		padding-right: 28px;
 	}
 }
+
+/* ---------- 16. SVG icons in buttons (Remix Icon, Apache-2.0, assets/icons/) ----------
+   Same size and spacing as the font icons (GitHub, LinkedIn, CV) placed before the text. */
+.btn .btn-icon {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	margin-right: 9px;
+	fill: currentColor;
+	vertical-align: -3px;
+}

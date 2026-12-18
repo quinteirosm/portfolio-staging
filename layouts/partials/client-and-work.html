@@ -15,7 +15,11 @@
       <div class="col-12 work__buttons btn-row">
         {{- range . }}
         <a href="{{ .URL | absURL }}" class="btn btn-primary" target="_blank" rel="noopener">
-          {{- with .icon }}{{ if ne . "icon-arrow-right" }}
+          {{- with .icon }}{{ if hasPrefix . "ri:" }}
+          {{- with resources.Get (printf "icons/%s.svg" (strings.TrimPrefix "ri:" .)) }}
+          {{ replace .Content "<svg " "<svg class=\"btn-icon\" aria-hidden=\"true\" focusable=\"false\" width=\"16\" height=\"16\" " | safeHTML }}
+          {{- end }}
+          {{- else if ne . "icon-arrow-right" }}
           <i class="{{ . }}"></i>
           {{- end }}{{ end }}
           {{ .btnText }}

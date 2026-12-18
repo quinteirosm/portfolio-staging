@@ -91,7 +91,7 @@ client_and_work:
   - title: "VenoCert — Biometric & NFC Authentication App"
     description: "A hybrid mobile app and its API for VenoCert, Global ID SA's (EPFL Innovation Park) service for authenticating high-security documents with finger-vein biometrics, NFC tags and QR codes. Bachelor thesis; technical details are covered by a non-disclosure agreement.<br><br><b>Role:</b> design and full-stack development, from a working MVP to a demo-ready prototype.<br><b>Stack:</b> Ionic, Angular, TypeScript · Node.js, Express, Prisma · Docker, Nginx, Swagger."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:graduation-cap-line"
        btnText: "Explore the project on the HEIG-VD Portal"
        URL: "https://tb.heig-vd.ch/8431"
     image:
@@ -102,10 +102,10 @@ client_and_work:
   - title: "AppY — A Storytelling Discovery App for the City of Yverdon-les-Bains"
     description: "A real mandate from the City of Yverdon-les-Bains, carried out in 4 weeks as a HEIG-VD project (team of 13): a mobile app guiding families through QR-code storytelling walks across the city, with gamified challenges and rewards from local businesses.<br><br><b>Role:</b> Scrum Master (stand-ups, sprint planning, retrospectives, backlog prioritization and estimation) and UI/UX design of the high-fidelity prototype.<br><b>Stack:</b> Figma, Scrum."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:figma-line"
        btnText: "Explore the interactive prototype on Figma"
        URL: "https://www.figma.com/proto/qblxbMsMlyzrVqwnKD7F4c/Branding-High-fidelity?node-id=318-783&starting-point-node-id=318%3A783&t=4frvPBcbu2EHb1F1-1"
-     - icon: "icon-arrow-right"
+     - icon: "ri:file-text-line"
        btnText: "Read the report (FR)"
        URL: "documents/AppYRapport.pdf"
     image:
@@ -115,7 +115,7 @@ client_and_work:
   - title: "DogWalk — API & App"
     description: "An API and a mobile app connecting dog owners and walkers in their neighbourhood: profiles, scheduled walks, live position tracking and notifications. Built in a team of 3 for the web architecture and mobile development courses (3rd year).<br><br><b>Role:</b> API development and work on the mobile app.<br><b>Stack:</b> Node.js, Express, MongoDB, WebSockets, Swagger, Jest · Ionic, Angular, Capacitor (Android), Leaflet."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:book-open-line"
        btnText: "API documentation"
        URL: "https://dogwalkapi.onrender.com/api-docs/"
      - icon: "icon-github-line"
@@ -131,7 +131,7 @@ client_and_work:
   - title: "LabVeilTec — Static Website (SSG)"
     description: "Articles on technology watch and how to apply it, written for the technology watch course and published as a static site. This is the project where I discovered Hugo, the generator this portfolio is built with.<br><br><b>Role:</b> Research, writing and site setup.<br><b>Stack:</b> Hugo, Markdown, GitHub Pages."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:global-line"
        btnText: "Website (FR)"
        URL: "https://quinteirosm.github.io/LabVeilTec/"
     image:
@@ -144,7 +144,7 @@ client_and_work:
      - icon: "icon-github-line"
        btnText: "GitHub repository (FR)"
        URL: "https://github.com/loicfontaine/FlopV2"
-     - icon: "icon-arrow-right"
+     - icon: "ri:file-text-line"
        btnText: "Read the report (FR)"
        URL: "documents/Couleur3.pdf"
     image:
@@ -157,7 +157,7 @@ client_and_work:
      - icon: "icon-github-line"
        btnText: "GitHub repository (FR)"
        URL: "https://github.com/quinteirosm/visualdon-projet-sommeil"
-     - icon: "icon-arrow-right"
+     - icon: "ri:global-line"
        btnText: "Website (FR)"
        URL: "https://sleepcompare.netlify.app/"
     image:
@@ -167,7 +167,7 @@ client_and_work:
   - title: "Burgers Lovers — E-commerce"
     description: "A fictional online shop selling burgers, built in a team of 3 as a 2nd-year e-commerce project at HEIG-VD.<br><br><b>Role:</b> E-commerce plug-ins and product catalogue.<br><b>Stack:</b> WordPress, WooCommerce."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:file-text-line"
        btnText: "Read the report (FR)"
        URL: "documents/BurgersLovers.pdf"
     image:

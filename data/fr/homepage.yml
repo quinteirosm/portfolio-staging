@@ -85,7 +85,7 @@ client_and_work:
   - title: "VenoCert — app mobile d'authentification biométrique & NFC"
     description: "Une app mobile hybride et son API pour VenoCert, le service de Global ID SA (EPFL Innovation Park) qui authentifie des documents hautement sécurisés grâce à la biométrie des veines du doigt, à des tags NFC et à des QR codes. Travail de Bachelor ; les détails techniques sont soumis à un accord de confidentialité.<br><br><b>Rôle :</b> conception et développement full-stack, d'un MVP fonctionnel jusqu'à un prototype prêt pour des démonstrations.<br><b>Stack :</b> Ionic, Angular, TypeScript · Node.js, Express, Prisma · Docker, Nginx, Swagger."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:graduation-cap-line"
        btnText: "Découvrir le projet sur le portail HEIG-VD"
        URL: "https://tb.heig-vd.ch/8431"
     image:
@@ -96,10 +96,10 @@ client_and_work:
   - title: "AppY — une app de découverte narrative pour la Ville d'Yverdon-les-Bains"
     description: "Un vrai mandat de la Ville d'Yverdon-les-Bains, réalisé en 4 semaines dans le cadre d'un projet HEIG-VD (équipe de 13) : une app mobile qui guide les familles à travers la ville grâce à des balades narratives par QR codes, avec des défis ludiques et des récompenses offertes par des commerces locaux.<br><br><b>Rôle :</b> Scrum Master (dailies, sprint plannings, rétrospectives, priorisation et estimation du backlog) et design UI/UX du prototype haute fidélité.<br><b>Stack :</b> Figma, Scrum."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:figma-line"
        btnText: "Découvrir le prototype interactif sur Figma"
        URL: "https://www.figma.com/proto/qblxbMsMlyzrVqwnKD7F4c/Branding-High-fidelity?node-id=318-783&starting-point-node-id=318%3A783&t=4frvPBcbu2EHb1F1-1"
-     - icon: "icon-arrow-right"
+     - icon: "ri:file-text-line"
        btnText: "Lire le rapport"
        URL: "documents/AppYRapport.pdf"
     image:
@@ -109,7 +109,7 @@ client_and_work:
   - title: "DogWalk — API & app"
     description: "Une API et une app mobile qui mettent en relation les propriétaires de chiens et les promeneurs de leur quartier : profils, balades planifiées, suivi de position en direct et notifications. Réalisé en équipe de 3 pour les cours d'architecture web et de développement mobile (3e année).<br><br><b>Rôle :</b> développement de l'API et participation à l'app mobile.<br><b>Stack :</b> Node.js, Express, MongoDB, WebSockets, Swagger, Jest · Ionic, Angular, Capacitor (Android), Leaflet."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:book-open-line"
        btnText: "Documentation de l'API"
        URL: "https://dogwalkapi.onrender.com/api-docs/"
      - icon: "icon-github-line"
@@ -125,7 +125,7 @@ client_and_work:
   - title: "LabVeilTec — site statique (SSG)"
     description: "Des articles sur la veille technologique et sa mise en pratique, rédigés pour le cours de veille technologique et publiés sous forme de site statique. C'est avec ce projet que j'ai découvert Hugo, le générateur sur lequel repose ce portfolio.<br><br><b>Rôle :</b> recherche, rédaction et mise en place du site.<br><b>Stack :</b> Hugo, Markdown, GitHub Pages."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:global-line"
        btnText: "Site web"
        URL: "https://quinteirosm.github.io/LabVeilTec/"
     image:
@@ -138,7 +138,7 @@ client_and_work:
      - icon: "icon-github-line"
        btnText: "Dépôt GitHub"
        URL: "https://github.com/loicfontaine/FlopV2"
-     - icon: "icon-arrow-right"
+     - icon: "ri:file-text-line"
        btnText: "Lire le rapport"
        URL: "documents/Couleur3.pdf"
     image:
@@ -151,7 +151,7 @@ client_and_work:
      - icon: "icon-github-line"
        btnText: "Dépôt GitHub"
        URL: "https://github.com/quinteirosm/visualdon-projet-sommeil"
-     - icon: "icon-arrow-right"
+     - icon: "ri:global-line"
        btnText: "Site web"
        URL: "https://sleepcompare.netlify.app/"
     image:
@@ -161,7 +161,7 @@ client_and_work:
   - title: "Burgers Lovers — e-commerce"
     description: "Une boutique en ligne fictive de burgers, réalisée en équipe de 3 lors d'un projet e-commerce de 2e année à la HEIG-VD.<br><br><b>Rôle :</b> plug-ins e-commerce et catalogue produits.<br><b>Stack :</b> WordPress, WooCommerce."
     buttons:
-     - icon: "icon-arrow-right"
+     - icon: "ri:file-text-line"
        btnText: "Lire le rapport"
        URL: "documents/BurgersLovers.pdf"
     image:
