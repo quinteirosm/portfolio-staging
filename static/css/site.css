@@ -648,21 +648,31 @@ section[id] {
 	vertical-align: -3px;
 }
 
-/* ---------- 17. Hero on tablets and phones ----------
-   The theme gives the hero a fixed 870px height only from 992px; below that it shrank to its
-   content and the next section overlapped its button. Here it fills most of the screen,
-   with its content centred and more room between the lines. */
-@media (max-width: 991.98px) {
+/* ---------- 17. Hero height ----------
+   The visible part of the hero (below the header) is 60% of the screen height left once the
+   header is taken out; its content is centred in that space. It grows if the content needs more. */
+:root { --header-h: 64px; }
+@media (min-width: 768px) { :root { --header-h: 79px; } }
+@media (min-width: 992px) { :root { --header-h: 94px; } }
+.rad-showcase,
+.rad-showcase + section {
+	margin-top: 0;
+}
+.rad-showcase {
+	min-height: calc(var(--header-h) + (100svh - var(--header-h)) * 0.6);
+	padding-top: calc(var(--header-h) + 40px);
+	padding-bottom: 40px;
+	margin-bottom: 0;
+}
+@media (min-width: 992px) {
 	.rad-showcase {
-		min-height: min(100svh, 760px);
-		padding-top: 96px;
-		padding-bottom: 64px;
-		margin-bottom: 0;
+		min-height: calc(var(--header-h) + (100svh - var(--header-h)) * 0.6);
+		padding-top: calc(var(--header-h) + 40px);
 	}
-	.rad-showcase .container h1 {
-		margin-bottom: 24px;
-	}
-	.rad-showcase .container p.lead {
-		margin-bottom: 32px;
-	}
+}
+.rad-showcase .container h1 {
+	margin-bottom: 24px;
+}
+.rad-showcase .container p.lead {
+	margin-bottom: 32px;
 }
