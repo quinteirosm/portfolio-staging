@@ -221,7 +221,7 @@ html[data-mode="dark"] body {
 /* Text selection */
 [data-mode="dark"] ::selection {
 	background-color: var(--accent);
-	color: #fff;
+	color: #faf8f5;
 }
 
 /* Smooth colour change when toggling, but not on first paint or for reduced motion */
@@ -848,5 +848,29 @@ html:not([data-mode="dark"]) .section--contact {
 }
 html:not([data-mode="dark"]) .footer {
 	background-color: var(--footer);
+}
+/* No pure white left in light mode: button text and icons, footer links, contact card, form and selection
+   use the same warm off-white as the page. The contact card keeps its shadow to stand out. */
+html:not([data-mode="dark"]) .btn-primary,
+html:not([data-mode="dark"]) .btn-primary:focus,
+html:not([data-mode="dark"]) .footer .navbar-nav .nav-item .nav-link,
+html:not([data-mode="dark"]) .footer .navbar-nav .nav-item .nav-link:hover {
+	color: var(--bg);
+}
+html:not([data-mode="dark"]) .section--contact .container {
+	background-color: var(--bg);
+}
+html:not([data-mode="dark"]) input,
+html:not([data-mode="dark"]) textarea {
+	background-color: transparent;
+}
+html body ::selection {
+	color: #faf8f5;
+}
+html:not([data-mode="dark"]) .btn-primary:hover,
+html:not([data-mode="dark"]) .btn-primary:not(:disabled):not(.disabled):active {
+	color: var(--ink);
+	background-color: var(--accent, #ff6157);
+	border-color: var(--accent, #ff6157);
 }
 
