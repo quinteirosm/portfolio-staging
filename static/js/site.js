@@ -41,6 +41,20 @@
   }
   document.addEventListener("load", onImage, true);
   document.addEventListener("error", onImage, true);
+  // The top of "About" (the photo) already shows under the hero on first load: start its entrance
+  // animation as soon as the page has loaded, instead of waiting for the visitor to scroll.
+  var startAbout = function () {
+    var about = document.getElementById("about");
+    if (!about) return;
+    var nodes = about.querySelectorAll(".rad-waiting:not(.rad-animate)");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].style.animationDelay = (0.1 + 0.2 * i) + "s";
+      nodes[i].classList.add("rad-animate");
+    }
+  };
+  if (document.readyState === "complete") startAbout();
+  else window.addEventListener("load", startAbout);
+
   var lazy = document.querySelectorAll("img.lozad");
   for (var j = 0; j < lazy.length; j++) {
     if (lazy[j].complete && lazy[j].naturalWidth > 0) reveal(lazy[j]);

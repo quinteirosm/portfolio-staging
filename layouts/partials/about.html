@@ -3,13 +3,14 @@
   <div class="container rad-fade-down">
     <div class="row d-flex flex-column flex-md-row justify-content-around">
       <div class="about__profile-picture col-12 col-md-6">
-        <img class="lozad img-responsive image-left-overflow"
-          src="data:image/gif;base64,R0lGODlhBwACAIAAAP///wAAACH5BAEAAAEALAAAAAAHAAIAAAIDjI9YADs="
-          data-src="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }}"
+        {{- /* Loaded straight away (not lazily): the top of the photo shows under the hero on first load,
+               and its animation starts as soon as the page has loaded (static/js/site.js). */}}
+        <img class="img-responsive image-left-overflow"
+          src="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }}"
           {{- with (index hugo.Data site.Language.Lang).homepage.about.image._2x }}
-          data-srcset="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }} 1x, {{ . | absURL }} 2x"
+          srcset="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }} 1x, {{ . | absURL }} 2x"
           {{- end }}
-          width="800" height="800"
+          width="800" height="800" fetchpriority="high"
           alt="Portrait of {{ site.Params.author }}" />
       </div>
       <div class="col-12 col-md-6 my-auto my-auto">
