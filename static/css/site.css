@@ -840,11 +840,9 @@ html:not([data-mode="dark"]) .btn-primary:focus {
 	background-color: var(--ink);
 	border-color: var(--ink);
 }
-/* The theme's contact background is an image (white top, black bottom): redraw it in the new colours */
+/* The theme put a dark band behind the bottom of the contact card; like dark mode, the footer now starts below the card */
 html:not([data-mode="dark"]) .section--contact {
-	background-image: linear-gradient(to bottom, var(--bg) calc(100% - 212px), var(--footer) calc(100% - 212px));
-	background-repeat: no-repeat;
-	background-position: 0 0;
+	background-image: none;
 }
 html:not([data-mode="dark"]) .footer {
 	background-color: var(--footer);
