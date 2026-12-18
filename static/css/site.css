@@ -754,3 +754,23 @@ section[id] {
 		align-items: center;
 	}
 }
+
+/* ---------- 22. Education on three columns (from 768px): spread with space-between ----------
+   The first diploma lines up with the left edge of the content, the last with the right edge. */
+@media (min-width: 768px) {
+	#education .row.pt-2 {
+		justify-content: space-between;
+		flex-wrap: nowrap;
+	}
+	#education .row.pt-2 > [class*="col-"] {
+		flex: 0 1 auto;
+		width: auto;
+		max-width: none;
+	}
+	#education .row.pt-2 > [class*="col-"]:first-child { padding-left: 0; margin-left: 15px; }
+	#education .row.pt-2 > [class*="col-"]:last-child { padding-right: 0; margin-right: 15px; }
+	#education .education {
+		padding-right: 0;
+		min-width: 165px; /* the slash ends 165px from the left */
+	}
+}
