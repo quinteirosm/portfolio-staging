@@ -488,10 +488,10 @@ section[id] {
 
 /* 1080-1199px: full menu on the same row as the name, links a little closer (10px, 20px from 1200px).
    The page container is only 960px wide here, so the header uses the full width. */
-@media (min-width: 1080px) and (max-width: 1199.98px) {
+@media (min-width: 1080px) {
 	.header > .container,
 	.header .container {
-		max-width: none;
+		max-width: 1080px;
 		padding-left: 24px;
 		padding-right: 24px;
 	}
@@ -566,5 +566,73 @@ section[id] {
 @media (max-width: 991.98px) {
 	.footer__left {
 		align-items: center;
+	}
+}
+
+/* ---------- 15. Layout proportions ----------
+   The 992-1199px layout (960px content, 80px between sections) is the reference.
+   Large screens keep it as is; tablets and phones get more air. */
+@media (min-width: 1200px) {
+	.container {
+		max-width: 960px;
+	}
+	.footer .container {
+		max-width: 960px;
+	}
+	.section div[class*="col-"].rad-col-text:first-child,
+	.section div[class*="col-"].rad-col-text:not(:first-child) {
+		max-width: none;
+		margin-left: 0;
+		margin-right: 0;
+	}
+	.section div[class*="col-"] img {
+		max-height: none;
+	}
+	.rad-showcase + section {
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 991.98px) {
+	.section {
+		padding-top: 80px;
+		padding-bottom: 80px;
+	}
+	.section .row.row--padded {
+		margin-top: 48px;
+		margin-bottom: 72px;
+	}
+	h2 {
+		font-size: 40px;
+		margin-bottom: 20px;
+	}
+	.rad-showcase .container h1 {
+		font-size: 40px;
+	}
+	.container {
+		padding-left: 32px;
+		padding-right: 32px;
+	}
+	.work__text { margin-top: 32px; }
+	.work__buttons { margin-top: 16px; }
+	.experience + .experience { padding-top: 64px; }
+	.education + .education { margin-top: 16px; }
+	.section p { margin-bottom: 20px; }
+}
+
+@media (max-width: 575.98px) {
+	.section {
+		padding-top: 72px;
+		padding-bottom: 72px;
+	}
+	h2 {
+		font-size: 36px;
+	}
+	.rad-showcase .container h1 {
+		font-size: 36px;
+	}
+	.container {
+		padding-left: 28px;
+		padding-right: 28px;
 	}
 }
