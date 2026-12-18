@@ -648,26 +648,39 @@ section[id] {
 	vertical-align: -3px;
 }
 
-/* ---------- 17. Hero height ----------
-   The visible part of the hero (below the header) is 60% of the screen height left once the
-   header is taken out; its content is centred in that space. It grows if the content needs more. */
+/* ---------- 17. Hero ----------
+   Height: as in the theme from 992px (870px); below, most of the screen (up to 760px).
+   The text sits on the optical centre of the space below the header: its middle is at 40% from
+   the top of that space (60% from the bottom). The two spacers share the free space 2:3
+   (their bases follow the same 2:3 ratio, so it stays exact), and the content is raised by
+   10% of its own height so that its middle, not its top, lands on that line. */
 :root { --header-h: 64px; }
 @media (min-width: 768px) { :root { --header-h: 79px; } }
 @media (min-width: 992px) { :root { --header-h: 94px; } }
-.rad-showcase,
-.rad-showcase + section {
-	margin-top: 0;
-}
 .rad-showcase {
-	min-height: calc(var(--header-h) + (100svh - var(--header-h)) * 0.6);
-	padding-top: calc(var(--header-h) + 40px);
-	padding-bottom: 40px;
+	justify-content: flex-start;
+	padding-top: var(--header-h);
+	padding-bottom: 0;
 	margin-bottom: 0;
+}
+.rad-showcase::before,
+.rad-showcase::after {
+	content: "";
+	display: block;
+}
+.rad-showcase::before { flex: 2 1 80px; }
+.rad-showcase::after { flex: 3 1 120px; }
+.rad-showcase > .container {
+	translate: 0 -10%;
+}
+@media (max-width: 991.98px) {
+	.rad-showcase {
+		min-height: min(100svh, 760px);
+	}
 }
 @media (min-width: 992px) {
 	.rad-showcase {
-		min-height: calc(var(--header-h) + (100svh - var(--header-h)) * 0.6);
-		padding-top: calc(var(--header-h) + 40px);
+		padding-top: var(--header-h);
 	}
 }
 .rad-showcase .container h1 {
