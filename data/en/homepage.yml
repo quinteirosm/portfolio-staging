@@ -127,6 +127,7 @@ client_and_work:
     image:
       x: "img/works/DogWalk.png"
       _2x: "img/works/DogWalk@2x.png"
+      outline_in_dark: true
 
   - title: "LabVeilTec — Static Website (SSG)"
     description: "Articles on technology watch and how to apply it, written for the technology watch course and published as a static site. This is the project where I discovered Hugo, the generator this portfolio is built with.<br><br><b>Role:</b> Research, writing and site setup.<br><b>Stack:</b> Hugo, Markdown, GitHub Pages."
@@ -164,6 +165,7 @@ client_and_work:
     image:
       x: "img/works/SleepCompare.png"
       _2x: "img/works/SleepCompare@2x.png"
+      outline_in_dark: true
 
   - title: "Burgers Lovers — E-commerce"
     description: "A fictional online shop selling burgers, built in a team of 3 as a 2nd-year e-commerce project at HEIG-VD.<br><br><b>Role:</b> E-commerce plug-ins and product catalogue.<br><b>Stack:</b> WordPress, WooCommerce."

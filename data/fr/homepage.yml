@@ -121,6 +121,7 @@ client_and_work:
     image:
       x: "img/works/DogWalk.png"
       _2x: "img/works/DogWalk@2x.png"
+      outline_in_dark: true
 
   - title: "LabVeilTec — site statique (SSG)"
     description: "Des articles sur la veille technologique et sa mise en pratique, rédigés pour le cours de veille technologique et publiés sous forme de site statique. C'est avec ce projet que j'ai découvert Hugo, le générateur sur lequel repose ce portfolio.<br><br><b>Rôle :</b> recherche, rédaction et mise en place du site.<br><b>Stack :</b> Hugo, Markdown, GitHub Pages."
@@ -158,6 +159,7 @@ client_and_work:
     image:
       x: "img/works/SleepCompare.png"
       _2x: "img/works/SleepCompare@2x.png"
+      outline_in_dark: true
 
   - title: "Burgers Lovers — e-commerce"
     description: "Une boutique en ligne fictive de burgers, réalisée en équipe de 3 lors d'un projet e-commerce de 2e année à la HEIG-VD.<br><br><b>Rôle :</b> plug-ins e-commerce et catalogue produits.<br><b>Stack :</b> WordPress, WooCommerce."
