@@ -101,11 +101,11 @@ a.lang-switch__item:focus-visible {
 /* ---------- 2. Dark mode ---------- */
 [data-mode="dark"] {
 	color-scheme: dark;
-	--bg: #121417;
-	--surface: #1b1e23;
-	--ink: #eceef0;
-	--ink-soft: #b4bac1;
-	--line: #2d3238;
+	--bg: #171513;
+	--surface: #211e1b;
+	--ink: #efece8;
+	--ink-soft: #bdb6ae;
+	--line: #35302b;
 	--accent: #ff6157;
 }
 
@@ -161,14 +161,14 @@ html[data-mode="dark"] body {
 }
 [data-mode="dark"] .header .navbar-toggler-icon,
 [data-mode="dark"] .navbar-light .navbar-toggler-icon {
-	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(236, 238, 240, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(239, 236, 232, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 [data-mode="dark"] .theme-toggle,
 [data-mode="dark"] .lang-switch__item.is-current {
 	color: var(--ink);
 }
 [data-mode="dark"] .lang-switch__item {
-	color: #8a9199;
+	color: #968e86;
 }
 [data-mode="dark"] .lang-switch__item + .lang-switch__item {
 	border-left-color: var(--line);
@@ -204,12 +204,12 @@ html[data-mode="dark"] body {
 }
 [data-mode="dark"] input::placeholder,
 [data-mode="dark"] textarea::placeholder {
-	color: #8a9199;
+	color: #968e86;
 }
 
 /* Footer: already dark; lift it off the page background */
 [data-mode="dark"] .footer {
-	background-color: #0b0c0e;
+	background-color: #0f0e0c;
 	border-top: 1px solid var(--line);
 }
 
@@ -884,7 +884,7 @@ html:not([data-mode="dark"]) .btn-primary:not(:disabled):not(.disabled):active {
 	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
 [data-mode="dark"] .work__image img.img-outline-dark {
-	filter: drop-shadow(0 0 1px rgba(236, 238, 240, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+	filter: drop-shadow(0 0 1px rgba(239, 236, 232, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
 [data-mode="dark"] .work__image img.img-invert-dark {
 	filter: invert(1) hue-rotate(180deg) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
