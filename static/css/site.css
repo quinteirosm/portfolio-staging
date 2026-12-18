@@ -755,20 +755,10 @@ section[id] {
 	}
 }
 
-/* ---------- 22. Education on three columns (from 768px): spread with space-between ----------
-   The first diploma lines up with the left edge of the content, the last with the right edge. */
+/* ---------- 22. Education on three columns (from 768px): three equal columns ----------
+   Fixed thirds, so the diplomas sit at the same place in French and in English
+   (with space-between, the position of the middle one depended on the length of the texts). */
 @media (min-width: 768px) {
-	#education .row.pt-2 {
-		justify-content: space-between;
-		flex-wrap: nowrap;
-	}
-	#education .row.pt-2 > [class*="col-"] {
-		flex: 0 1 auto;
-		width: auto;
-		max-width: none;
-	}
-	#education .row.pt-2 > [class*="col-"]:first-child { padding-left: 0; margin-left: 15px; }
-	#education .row.pt-2 > [class*="col-"]:last-child { padding-right: 0; margin-right: 15px; }
 	#education .education {
 		padding-right: 0;
 		min-width: 165px; /* the slash ends 165px from the left */
