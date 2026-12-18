@@ -185,13 +185,6 @@
         oldBlocks[n].parentNode.replaceChild(block, oldBlocks[n]);
       }
       revealContacts(document);
-      if (window.jQuery) {
-        // The theme closes the mobile menu when a menu link is used: bind that to the new links.
-        window.jQuery("#navbarSupportedContent a.nav-link").on("click", function () {
-          var menu = window.jQuery(".navbar-collapse");
-          if (menu.hasClass("show")) window.jQuery(".navbar-toggler").click();
-        });
-      }
 
       // Page-level details: language, title, description and link-preview tags.
       root.setAttribute("lang", doc.documentElement.getAttribute("lang"));
@@ -279,6 +272,62 @@
     var anchor = e.detail && e.detail.anchor;
     if (anchor && anchor.getBoundingClientRect && anchor !== document.documentElement) {
       window.setTimeout(function () { settle(anchor, 3); }, 150);
+    }
+  });
+})();
+
+/* Mobile menu (below 1080px): opens and closes without jQuery or Bootstrap JS.
+   Same classes as Bootstrap's collapse (collapse / collapsing / show), so the CSS is unchanged.
+   Clicks are delegated to the document, so links swapped in by the language switch keep working. */
+(function () {
+  var DURATION = 350;
+  var busy = false;
+
+  function parts() {
+    return { button: document.querySelector(".navbar-toggler"), menu: document.getElementById("navbarSupportedContent"), header: document.getElementById("header") };
+  }
+
+  function setOpen(open) {
+    var p = parts();
+    if (!p.button || !p.menu || busy) return;
+    var isOpen = p.menu.classList.contains("show");
+    if (open === isOpen) return;
+    busy = true;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var targets = [p.menu, p.header];
+    p.button.setAttribute("aria-expanded", open ? "true" : "false");
+    p.button.classList.toggle("collapsed", !open);
+
+    if (open) {
+      targets.forEach(function (el) { el.classList.remove("collapse"); el.classList.add("collapsing"); el.style.height = "0px"; });
+      var h = p.menu.scrollHeight;
+      targets.forEach(function (el) { el.style.height = (el === p.menu ? h : el.scrollHeight) + "px"; });
+    } else {
+      targets.forEach(function (el) { el.style.height = el.getBoundingClientRect().height + "px"; });
+      void p.menu.offsetHeight;
+      targets.forEach(function (el) { el.classList.remove("collapse", "show"); el.classList.add("collapsing"); });
+      void p.menu.offsetHeight;
+      targets.forEach(function (el) { el.style.height = ""; });
+    }
+
+    window.setTimeout(function () {
+      targets.forEach(function (el) {
+        el.classList.remove("collapsing");
+        el.classList.add("collapse");
+        el.classList.toggle("show", open);
+        el.style.height = "";
+      });
+      busy = false;
+    }, reduce ? 0 : DURATION);
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target : e.target.parentElement;
+    if (t.closest(".navbar-toggler")) {
+      var menu = document.getElementById("navbarSupportedContent");
+      setOpen(!(menu && menu.classList.contains("show")));
+    } else if (t.closest("#navbarSupportedContent a.nav-link")) {
+      setOpen(false);
     }
   });
 })();
