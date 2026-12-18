@@ -774,3 +774,12 @@ section[id] {
 		min-width: 165px; /* the slash ends 165px from the left */
 	}
 }
+
+/* ---------- 23. Education order ----------
+   The data lists diplomas oldest first, so the three columns read 2014 → 2024 from left to right.
+   On one column (below 768px) the most recent one comes first, as in Experience. */
+@media (max-width: 767.98px) {
+	#education .row.pt-2 {
+		flex-direction: column-reverse;
+	}
+}

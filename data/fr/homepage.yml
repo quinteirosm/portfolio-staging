@@ -39,15 +39,17 @@ education:
  enable: true
  title: "Formation"
  items:
-  - university: "HEIG-VD"
-    year: "2021-2024"
-    degree: "Bachelor HES-SO en Ingénierie des médias"
-  - university: "CPNV"
-    year: "2019-2021"
-    degree: "Maturité professionnelle (TASV)"
   - university: "CPNV"
     year: "2014-2019"
     degree: "CFC de Médiamaticien"
+
+  - university: "CPNV"
+    year: "2019-2021"
+    degree: "Maturité professionnelle (TASV)"
+
+  - university: "HEIG-VD"
+    year: "2021-2024"
+    degree: "Bachelor HES-SO en Ingénierie des médias"
 
 # experience
 experience:
