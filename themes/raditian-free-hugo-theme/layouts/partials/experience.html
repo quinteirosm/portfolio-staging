@@ -2,7 +2,8 @@
 <section id="experience" class="section section--border-bottom rad-animation-group">
     <div class="container">
         <div class="row flex-column flex-md-row justify-content-around rad-fade-down">
-            <div class="col-12 col-sm-6">
+            {{- /* Stacked below 768px; from 768px the intro takes 5/12 and the list 7/12 (6/6 from 992px). */}}
+            <div class="col-12 col-md-5 col-lg-6">
                 <h2>{{ (index hugo.Data site.Language.Lang).homepage.experience.title }}</h2>
                 <p class="lead">
                     {{ (index hugo.Data site.Language.Lang).homepage.experience.description }}
@@ -19,7 +20,7 @@
                 </div>
             </div>
 
-            <div class="col-12 col-sm-6 mt-5 mt-sm-0">
+            <div class="col-12 col-md-7 col-lg-6 mt-5 mt-md-0">
                 {{ range (index hugo.Data site.Language.Lang).homepage.experience.items }}
                 <div class="experience">
                     <div class="experience__date">{{ .duration }}</div>
