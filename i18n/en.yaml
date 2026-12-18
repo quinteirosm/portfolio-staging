@@ -10,3 +10,4 @@ formError: "Sorry, your message could not be sent. Please try again in a moment,
 formSending: "Sending…"
 notFoundTitle: "Page not found"
 notFoundText: "Sorry, the page you were looking for does not exist or has moved."
+aboutPhotoAlt: "Portrait of"

@@ -5,13 +5,19 @@
       <div class="about__profile-picture col-12 col-md-6">
         {{- /* Loaded straight away (not lazily): the top of the photo shows under the hero on first load,
                and its animation starts as soon as the page has loaded (static/js/site.js). */}}
-        <img class="img-responsive image-left-overflow"
-          src="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }}"
-          {{- with (index hugo.Data site.Language.Lang).homepage.about.image._2x }}
-          srcset="{{ (index hugo.Data site.Language.Lang).homepage.about.image.x | absURL }} 1x, {{ . | absURL }} 2x"
-          {{- end }}
-          width="800" height="800" fetchpriority="high"
-          alt="Portrait of {{ site.Params.author }}" />
+        {{- $img := (index hugo.Data site.Language.Lang).homepage.about.image }}
+        {{- /* WebP first (about 70% lighter, transparency kept); PNG for very old browsers */}}
+        <picture>
+          <source type="image/webp"
+            srcset="{{ replaceRE `\.png$` ".webp" $img.x | absURL }} 1x{{ with $img._2x }}, {{ replaceRE `\.png$` ".webp" . | absURL }} 2x{{ end }}" />
+          <img class="img-responsive image-left-overflow"
+            src="{{ $img.x | absURL }}"
+            {{- with $img._2x }}
+            srcset="{{ $img.x | absURL }} 1x, {{ . | absURL }} 2x"
+            {{- end }}
+            width="800" height="800" fetchpriority="high"
+            alt="{{ i18n "aboutPhotoAlt" }} {{ site.Params.author }}" />
+        </picture>
       </div>
       <div class="col-12 col-md-6 my-auto my-auto">
         <h2>{{ (index hugo.Data site.Language.Lang).homepage.about.title }}</h2>

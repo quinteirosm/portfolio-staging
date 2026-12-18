@@ -54,7 +54,7 @@
 	border-left: 1px solid #e3ddd5;
 }
 .lang-switch__item.is-current {
-	color: var(--ink, #1c1d1f);
+	color: var(--ink, #1c1a18);
 }
 a.lang-switch__item:hover,
 a.lang-switch__item:focus-visible {
@@ -72,7 +72,7 @@ a.lang-switch__item:focus-visible {
 	border: 0;
 	border-radius: 50%;
 	background: transparent;
-	color: var(--ink, #1c1d1f);
+	color: var(--ink, #1c1a18);
 	cursor: pointer;
 }
 .theme-toggle:hover {
@@ -98,14 +98,14 @@ a.lang-switch__item:focus-visible {
 	display: none;
 }
 
-/* ---------- 2. Dark mode ---------- */
+/* ---------- 2. Dark mode: same two colours as light mode, reversed (page #1c1a18, text #faf8f5) ---------- */
 [data-mode="dark"] {
 	color-scheme: dark;
-	--bg: #171513;
-	--surface: #211e1b;
-	--ink: #efece8;
-	--ink-soft: #bdb6ae;
-	--line: #35302b;
+	--bg: #1c1a18;
+	--surface: #262321;
+	--ink: #faf8f5;
+	--ink-soft: #c9c3bb;
+	--line: #3a3632;
 	--accent: #ff6157;
 }
 
@@ -161,7 +161,7 @@ html[data-mode="dark"] body {
 }
 [data-mode="dark"] .header .navbar-toggler-icon,
 [data-mode="dark"] .navbar-light .navbar-toggler-icon {
-	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(239, 236, 232, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(250, 248, 245, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 [data-mode="dark"] .theme-toggle,
 [data-mode="dark"] .lang-switch__item.is-current {
@@ -209,7 +209,7 @@ html[data-mode="dark"] body {
 
 /* Footer: already dark; lift it off the page background */
 [data-mode="dark"] .footer {
-	background-color: #0f0e0c;
+	background-color: #141311;
 	border-top: 1px solid var(--line);
 }
 
@@ -399,7 +399,7 @@ section[id] {
 .btn-primary:not(:disabled):not(.disabled):active,
 [data-mode="dark"] .btn-primary:hover,
 [data-mode="dark"] .btn-primary:not(:disabled):not(.disabled):active {
-	color: #1c1d1f;
+	color: #1c1a18;
 	background-color: var(--accent, #ff6157);
 	border-color: var(--accent, #ff6157);
 }
@@ -810,8 +810,8 @@ section[id] {
    Contrast stays about 16:1 (WCAG AAA needs 7:1). The contact card and form stay white. */
 html:not([data-mode="dark"]) {
 	--bg: #faf8f5;
-	--ink: #1c1d1f;
-	--footer: #1c1d1f;
+	--ink: #1c1a18;
+	--footer: #1c1a18;
 }
 html:not([data-mode="dark"]) body {
 	background-color: var(--bg);
@@ -876,13 +876,13 @@ html:not([data-mode="dark"]) .btn-primary:not(:disabled):not(.disabled):active {
 /* ---------- 26. Project visuals: soft drop shadow on every image (follows the image's shape, so logos
    get a shadow around their letters). Dark screenshots also get a faint light outline in dark mode. ---------- */
 .work__image img {
-	filter: drop-shadow(0 4px 8px rgba(28, 29, 31, 0.3));
+	filter: drop-shadow(0 4px 8px rgba(28, 26, 24, 0.3));
 }
 [data-mode="dark"] .work__image img {
 	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
 [data-mode="dark"] .work__image img.img-outline-dark {
-	filter: drop-shadow(0 0 1px rgba(239, 236, 232, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+	filter: drop-shadow(0 0 1px rgba(250, 248, 245, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
 [data-mode="dark"] .work__image img.img-invert-dark {
 	filter: invert(1) hue-rotate(180deg) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
@@ -897,10 +897,10 @@ html[data-mode="dark"],
 /* ---------- 28. Last pure blacks: theme links in text (e-mail, LinkedIn) and the theme-toggle icon ---------- */
 html:not([data-mode="dark"]) span a {
 	color: var(--ink);
-	border-bottom-color: rgba(28, 29, 31, 0.5);
+	border-bottom-color: rgba(28, 26, 24, 0.5);
 }
 html:not([data-mode="dark"]) span a:hover {
-	color: rgba(28, 29, 31, 0.7);
+	color: rgba(28, 26, 24, 0.7);
 }
 .theme-toggle svg {
 	fill: currentColor;

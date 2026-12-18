@@ -77,43 +77,37 @@ sup {
 	font-family: Inter;
 	font-style: normal;
 	font-weight: 300;
-	src: url(../fonts/inter/Inter-Light.woff2) format("woff2"),
-		url(../fonts/inter/Inter-Light.woff) format("woff");
+	src: url(../fonts/inter/Inter-Light.woff2) format("woff2");
 }
 @font-face {
 	font-family: Inter;
 	font-style: normal;
 	font-weight: 400;
-	src: url(../fonts/inter/Inter-Regular.woff2) format("woff2"),
-		url(../fonts/inter/Inter-Regular.woff) format("woff");
+	src: url(../fonts/inter/Inter-Regular.woff2) format("woff2");
 }
 @font-face {
 	font-family: Inter;
 	font-style: normal;
 	font-weight: 500;
-	src: url(../fonts/inter/Inter-Medium.woff2) format("woff2"),
-		url(../fonts/inter/Inter-Medium.woff) format("woff");
+	src: url(../fonts/inter/Inter-Medium.woff2) format("woff2");
 }
 @font-face {
 	font-family: Inter;
 	font-style: normal;
 	font-weight: 600;
-	src: url(../fonts/inter/Inter-SemiBold.woff2) format("woff2"),
-		url(../fonts/inter/Inter-SemiBold.woff) format("woff");
+	src: url(../fonts/inter/Inter-SemiBold.woff2) format("woff2");
 }
 @font-face {
 	font-family: Inter;
 	font-style: normal;
 	font-weight: 700;
-	src: url(../fonts/inter/Inter-Bold.woff2) format("woff2"),
-		url(../fonts/inter/Inter-Bold.woff) format("woff");
+	src: url(../fonts/inter/Inter-Bold.woff2) format("woff2");
 }
 @font-face {
 	font-family: Inter;
 	font-style: normal;
 	font-weight: 800;
-	src: url(../fonts/inter/Inter-ExtraBold.woff2) format("woff2"),
-		url(../fonts/inter/Inter-ExtraBold.woff) format("woff");
+	src: url(../fonts/inter/Inter-ExtraBold.woff2) format("woff2");
 }
 @-webkit-keyframes right-to-left {
 	0% {

@@ -10,3 +10,4 @@ formError: "Désolé, votre message n’a pas pu être envoyé. Réessayez dans 
 formSending: "Envoi…"
 notFoundTitle: "Page introuvable"
 notFoundText: "Désolé, la page que vous cherchez n’existe pas ou a été déplacée."
+aboutPhotoAlt: "Portrait de"
