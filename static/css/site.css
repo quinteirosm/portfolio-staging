@@ -587,13 +587,18 @@ section[id] {
 
 /* ---------- 15. Layout proportions ----------
    The 992-1199px layout (960px content, 80px between sections) is the reference.
-   Large screens keep it as is; tablets and phones get more air. */
+   Large screens use 80% of the width (up to 1200px); tablets and phones get more air. */
 @media (min-width: 1200px) {
-	.container {
-		max-width: 960px;
-	}
+	/* Large screens: 80% of the screen width, never more than 1200px
+	   (960px at 1200px, 1152px at 1440px, 1200px from 1500px). */
+	.container,
 	.footer .container {
-		max-width: 960px;
+		max-width: min(80vw, 1200px);
+	}
+	/* The header needs at least 1080px for the French menu; wider, it follows the content. */
+	.header > .container,
+	.header .container {
+		max-width: max(1080px, min(80vw, 1200px));
 	}
 	.section div[class*="col-"].rad-col-text:first-child,
 	.section div[class*="col-"].rad-col-text:not(:first-child) {
