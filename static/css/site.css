@@ -783,3 +783,25 @@ section[id] {
 		flex-direction: column-reverse;
 	}
 }
+
+/* ---------- 24. Portfolio: thin accent line between projects, centred in the gap ----------
+   The gap is 72px below 992px and 80px from 992px (collapsed margins of .row--padded). */
+#portfolio .row.work {
+	position: relative;
+}
+#portfolio .row.work + .row.work::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: -37px;
+	width: 96px;
+	height: 2px;
+	margin-left: -48px;
+	border-radius: 1px;
+	background-color: var(--accent, #ff6157);
+}
+@media (min-width: 992px) {
+	#portfolio .row.work + .row.work::before {
+		top: -41px;
+	}
+}
