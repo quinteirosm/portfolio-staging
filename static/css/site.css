@@ -875,9 +875,19 @@ html:not([data-mode="dark"]) .btn-primary:not(:disabled):not(.disabled):active {
 }
 
 
-/* ---------- 26. Dark screenshots get a faint light outline in dark mode so their edges stay visible ---------- */
-[data-mode="dark"] .img-outline-dark {
-	filter: drop-shadow(0 0 1px rgba(236, 238, 240, 0.45)) drop-shadow(0 0 12px rgba(236, 238, 240, 0.06));
+/* ---------- 26. Project visuals: soft drop shadow on every image (follows the image's shape, so logos
+   get a shadow around their letters). Dark screenshots also get a faint light outline in dark mode. ---------- */
+.work__image img {
+	filter: drop-shadow(0 4px 8px rgba(28, 29, 31, 0.3));
+}
+[data-mode="dark"] .work__image img {
+	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+}
+[data-mode="dark"] .work__image img.img-outline-dark {
+	filter: drop-shadow(0 0 1px rgba(236, 238, 240, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+}
+[data-mode="dark"] .work__image img.img-invert-dark {
+	filter: invert(1) hue-rotate(180deg) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
 
 /* ---------- 27. Dark mode: no pure white either (footer links used #fff) ---------- */
