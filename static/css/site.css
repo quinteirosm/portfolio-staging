@@ -647,3 +647,22 @@ section[id] {
 	fill: currentColor;
 	vertical-align: -3px;
 }
+
+/* ---------- 17. Hero on tablets and phones ----------
+   The theme gives the hero a fixed 870px height only from 992px; below that it shrank to its
+   content and the next section overlapped its button. Here it fills most of the screen,
+   with its content centred and more room between the lines. */
+@media (max-width: 991.98px) {
+	.rad-showcase {
+		min-height: min(100svh, 760px);
+		padding-top: 96px;
+		padding-bottom: 64px;
+		margin-bottom: 0;
+	}
+	.rad-showcase .container h1 {
+		margin-bottom: 24px;
+	}
+	.rad-showcase .container p.lead {
+		margin-bottom: 32px;
+	}
+}
