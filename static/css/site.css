@@ -714,3 +714,15 @@ section[id] {
 		margin-bottom: 0;
 	}
 }
+
+/* ---------- 19. Education on one column (below 768px): each diploma centred, slash behind it ---------- */
+@media (max-width: 767.98px) {
+	#education .education {
+		align-items: center;
+		text-align: center;
+		padding-right: 0;
+	}
+	#education .education::before {
+		left: calc(50% - 37.5px);
+	}
+}
