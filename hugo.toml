@@ -8,7 +8,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
 
 # Languages: English at the root, French under /fr/.
 # Page content lives in data/<lang>/homepage.yml, interface strings in i18n/<lang>.yaml.
-# Visitors arriving on the root are sent to their browser's language (see layouts/partials/head_custom.html).
+# Visitors arriving on the root are sent to their browser’s language (see layouts/partials/head_custom.html).
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 
@@ -53,7 +53,7 @@ defaultContentLanguageInSubdir = false
 
     [languages.fr.params]
     jobTitle = "Ingénieur des médias — Conseil & développement"
-    description = "Portfolio de Miguel Quinteiros, ingénieur des médias (HEIG-VD) à l'aise entre le développement, l'analyse des besoins et la gestion de projet, basé en Suisse."
+    description = "Portfolio de Miguel Quinteiros, ingénieur des médias (HEIG-VD) à l’aise entre le développement, l’analyse des besoins et la gestion de projet, basé en Suisse."
     copyright = "© Miguel Quinteiros. Tous droits réservés."
     switchLabel = "Afficher cette page en français"
 
@@ -106,7 +106,7 @@ defaultContentLanguageInSubdir = false
     blockAI = true
     # Ask SEO and data-mining crawlers (not search engines) to stay away, in robots.txt.
     blockScrapers = true
-    # Keep the e-mail address out of the HTML source: it is put together in the visitor's browser.
+    # Keep the e-mail address out of the HTML source: it is put together in the visitor’s browser.
     hideEmail = true
     aiCrawlers = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Meta-ExternalAgent", "Meta-ExternalFetcher", "FacebookBot", "Amazonbot", "cohere-ai", "cohere-training-data-crawler", "MistralAI-User", "DuckAssistBot", "AI2Bot", "Ai2Bot-Dolma", "Diffbot", "Timpibot", "YouBot", "ImagesiftBot", "img2dataset", "Omgilibot", "Webzio-Extended", "PanguBot", "Kangaroo Bot"]
     scrapers = ["AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "DataForSeoBot", "BLEXBot", "Barkrowler", "SeekportBot", "Scrapy", "magpie-crawler"]

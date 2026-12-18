@@ -48,6 +48,9 @@
 <script>
   // Stop each section just under the sticky header (scroll-margin-top in css/site.css).
   const scroll = new SmoothScroll('a[href*="#"]', {
+    // Duration grows with distance by default (Contact took over 4s on phones): keep it between 0.4 and 0.9s
+    durationMin: 400,
+    durationMax: 900,
     offset: function (anchor) {
       return anchor && anchor.nodeType === 1 ? parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0 : 0;
     }

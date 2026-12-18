@@ -89,7 +89,7 @@ client_and_work:
  enable: true
  works:
   - title: "VenoCert — Biometric & NFC Authentication App"
-    description: "A hybrid mobile app and its API for VenoCert, Global ID SA's (EPFL Innovation Park) service for authenticating high-security documents with finger-vein biometrics, NFC tags and QR codes. Bachelor thesis; technical details are covered by a non-disclosure agreement.<br><br><b>Role:</b> design and full-stack development, from a working MVP to a demo-ready prototype.<br><b>Stack:</b> Ionic, Angular, TypeScript · Node.js, Express, Prisma · Docker, Nginx, Swagger."
+    description: "A hybrid mobile app and its API for VenoCert, Global ID SA’s (EPFL Innovation Park) service for authenticating high-security documents with finger-vein biometrics, NFC tags and QR codes. Bachelor thesis; technical details are covered by a non-disclosure agreement.<br><br><b>Role:</b> design and full-stack development, from a working MVP to a demo-ready prototype.<br><b>Stack:</b> Ionic, Angular, TypeScript · Node.js, Express, Prisma · Docker, Nginx, Swagger."
     buttons:
      - icon: "ri:graduation-cap-line"
        btnText: "Explore the project on the HEIG-VD Portal"
@@ -212,4 +212,4 @@ newsletter:
  title: "Newsletter subscription"
  success_message: "Successfully subscribed"
  error_message: "Error while subscribing."
- note: "We'll never share your email with anyone else."
+ note: "We’ll never share your email with anyone else."

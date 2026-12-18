@@ -47,14 +47,14 @@
 	min-width: 36px;
 	height: 36px;
 	padding: 0 6px;
-	color: #6b7177;
+	color: #736c65;
 	text-decoration: none;
 }
 .lang-switch__item + .lang-switch__item {
-	border-left: 1px solid #dbe0e4;
+	border-left: 1px solid #e3ddd5;
 }
 .lang-switch__item.is-current {
-	color: #000;
+	color: var(--ink, #1c1d1f);
 }
 a.lang-switch__item:hover,
 a.lang-switch__item:focus-visible {
@@ -72,7 +72,7 @@ a.lang-switch__item:focus-visible {
 	border: 0;
 	border-radius: 50%;
 	background: transparent;
-	color: #000;
+	color: var(--ink, #1c1d1f);
 	cursor: pointer;
 }
 .theme-toggle:hover {
@@ -399,7 +399,7 @@ section[id] {
 .btn-primary:not(:disabled):not(.disabled):active,
 [data-mode="dark"] .btn-primary:hover,
 [data-mode="dark"] .btn-primary:not(:disabled):not(.disabled):active {
-	color: #000;
+	color: #1c1d1f;
 	background-color: var(--accent, #ff6157);
 	border-color: var(--accent, #ff6157);
 }
@@ -895,3 +895,16 @@ html[data-mode="dark"],
 [data-mode="dark"] .footer .navbar-nav .nav-item .nav-link {
 	color: var(--ink);
 }
+
+/* ---------- 28. Last pure blacks: theme links in text (e-mail, LinkedIn) and the theme-toggle icon ---------- */
+html:not([data-mode="dark"]) span a {
+	color: var(--ink);
+	border-bottom-color: rgba(28, 29, 31, 0.5);
+}
+html:not([data-mode="dark"]) span a:hover {
+	color: rgba(28, 29, 31, 0.7);
+}
+.theme-toggle svg {
+	fill: currentColor;
+}
+

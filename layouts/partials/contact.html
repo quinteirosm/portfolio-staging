@@ -20,23 +20,23 @@
                         <div class="row">
                             <div class="col-12 col-sm-6">
                                 <input type="text" name="name" id="full_name" autocomplete="name"
-                                       placeholder="{{ $c.form.full_name }}"/>
+                                       placeholder="{{ $c.form.full_name }}" aria-label="{{ $c.form.full_name }}"/>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <input type="email" name="email" id="email" autocomplete="email" required
-                                       placeholder="{{ $c.form.email }}"/>
+                                       placeholder="{{ $c.form.email }}" aria-label="{{ $c.form.email }}"/>
                             </div>
                         </div>
                         <div class="row pt-4">
                             <div class="col-12">
                                 <input type="text" name="{{ if $w3f }}{{ i18n "formTopicField" }}{{ else }}subject{{ end }}" id="subject"
-                                       placeholder="{{ $c.form.subject }}"/>
+                                       placeholder="{{ $c.form.subject }}" aria-label="{{ $c.form.subject }}"/>
                             </div>
                         </div>
                         <div class="row pt-4">
                             <div class="col-12">
                                 <textarea name="message" id="message" required
-                                          cols="30" rows="3" placeholder="{{ $c.form.message }}"></textarea>
+                                          cols="30" rows="3" placeholder="{{ $c.form.message }}" aria-label="{{ $c.form.message }}"></textarea>
                             </div>
                         </div>
                         <div class="row pt-4">

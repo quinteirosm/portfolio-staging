@@ -9,7 +9,7 @@ showcase:
  subtitle: "Ingénieur des médias"
  description: "
  Je suis diplômé en Ingénierie des médias de la HEIG-VD (septembre 2024).<br>
- Je suis à la recherche de nouveaux défis professionnels et serais ravi d'échanger sur la manière dont nous pourrions collaborer."
+ Je suis à la recherche de nouveaux défis professionnels et serais ravi d’échanger sur la manière dont nous pourrions collaborer."
 
  button:
   icon: "icon-mail-fill"
@@ -20,9 +20,9 @@ showcase:
 about:
  enable: true
  title: "Qui suis-je ?"
- content: "Je travaille à la croisée du développement, de l'analyse des besoins et de la gestion de projet. Quel que soit le rôle, mon objectif est de créer des expériences immersives et agréables.<br>
- L'accessibilité et la facilité d'utilisation doivent toujours rester au centre : designers et développeurs ne doivent jamais oublier que ce sont des personnes qui utilisent les interfaces.<br><br>
- Mes centres d'intérêt sont la musique, l'art, la culture et les nouvelles technologies. J'aime passer mon temps libre avec mes proches."
+ content: "Je travaille à la croisée du développement, de l’analyse des besoins et de la gestion de projet. Quel que soit le rôle, mon objectif est de créer des expériences immersives et agréables.<br>
+ L’accessibilité et la facilité d’utilisation doivent toujours rester au centre : designers et développeurs ne doivent jamais oublier que ce sont des personnes qui utilisent les interfaces.<br><br>
+ Mes centres d’intérêt sont la musique, l’art, la culture et les nouvelles technologies. J’aime passer mon temps libre avec mes proches."
  buttons:
   - icon: "icon-linkedin-fill"
     btnText: "LinkedIn"
@@ -82,8 +82,8 @@ client_and_work:
  title: "Portfolio"
  enable: true
  works:
-  - title: "VenoCert — app mobile d'authentification biométrique & NFC"
-    description: "Une app mobile hybride et son API pour VenoCert, le service de Global ID SA (EPFL Innovation Park) qui authentifie des documents hautement sécurisés grâce à la biométrie des veines du doigt, à des tags NFC et à des QR codes. Travail de Bachelor ; les détails techniques sont soumis à un accord de confidentialité.<br><br><b>Rôle :</b> conception et développement full-stack, d'un MVP fonctionnel jusqu'à un prototype prêt pour des démonstrations.<br><b>Stack :</b> Ionic, Angular, TypeScript · Node.js, Express, Prisma · Docker, Nginx, Swagger."
+  - title: "VenoCert — app mobile d’authentification biométrique & NFC"
+    description: "Une app mobile hybride et son API pour VenoCert, le service de Global ID SA (EPFL Innovation Park) qui authentifie des documents hautement sécurisés grâce à la biométrie des veines du doigt, à des tags NFC et à des QR codes. Travail de Bachelor ; les détails techniques sont soumis à un accord de confidentialité.<br><br><b>Rôle :</b> conception et développement full-stack, d’un MVP fonctionnel jusqu’à un prototype prêt pour des démonstrations.<br><b>Stack :</b> Ionic, Angular, TypeScript · Node.js, Express, Prisma · Docker, Nginx, Swagger."
     buttons:
      - icon: "ri:graduation-cap-line"
        btnText: "Découvrir le projet sur le portail HEIG-VD"
@@ -93,8 +93,8 @@ client_and_work:
       _2x: "img/works/globalid.png"
       invert_in_dark: true
 
-  - title: "AppY — une app de découverte narrative pour la Ville d'Yverdon-les-Bains"
-    description: "Un vrai mandat de la Ville d'Yverdon-les-Bains, réalisé en 4 semaines dans le cadre d'un projet HEIG-VD (équipe de 13) : une app mobile qui guide les familles à travers la ville grâce à des balades narratives par QR codes, avec des défis ludiques et des récompenses offertes par des commerces locaux.<br><br><b>Rôle :</b> Scrum Master (dailies, sprint plannings, rétrospectives, priorisation et estimation du backlog) et design UI/UX du prototype haute fidélité.<br><b>Stack :</b> Figma, Scrum."
+  - title: "AppY — une app de découverte narrative pour la Ville d’Yverdon-les-Bains"
+    description: "Un vrai mandat de la Ville d’Yverdon-les-Bains, réalisé en 4 semaines dans le cadre d’un projet HEIG-VD (équipe de 13) : une app mobile qui guide les familles à travers la ville grâce à des balades narratives par QR codes, avec des défis ludiques et des récompenses offertes par des commerces locaux.<br><br><b>Rôle :</b> Scrum Master (dailies, sprint plannings, rétrospectives, priorisation et estimation du backlog) et design UI/UX du prototype haute fidélité.<br><b>Stack :</b> Figma, Scrum."
     buttons:
      - icon: "ri:figma-line"
        btnText: "Découvrir le prototype interactif sur Figma"
@@ -107,16 +107,16 @@ client_and_work:
       _2x: "img/works/appy@2x.png"
 
   - title: "DogWalk — API & app"
-    description: "Une API et une app mobile qui mettent en relation les propriétaires de chiens et les promeneurs de leur quartier : profils, balades planifiées, suivi de position en direct et notifications. Réalisé en équipe de 3 pour les cours d'architecture web et de développement mobile (3e année).<br><br><b>Rôle :</b> développement de l'API et participation à l'app mobile.<br><b>Stack :</b> Node.js, Express, MongoDB, WebSockets, Swagger, Jest · Ionic, Angular, Capacitor (Android), Leaflet."
+    description: "Une API et une app mobile qui mettent en relation les propriétaires de chiens et les promeneurs de leur quartier : profils, balades planifiées, suivi de position en direct et notifications. Réalisé en équipe de 3 pour les cours d’architecture web et de développement mobile (3e année).<br><br><b>Rôle :</b> développement de l’API et participation à l’app mobile.<br><b>Stack :</b> Node.js, Express, MongoDB, WebSockets, Swagger, Jest · Ionic, Angular, Capacitor (Android), Leaflet."
     buttons:
      - icon: "ri:book-open-line"
-       btnText: "Documentation de l'API"
+       btnText: "Documentation de l’API"
        URL: "https://dogwalkapi.onrender.com/api-docs/"
      - icon: "icon-github-line"
-       btnText: "Dépôt de l'API"
+       btnText: "Dépôt de l’API"
        URL: "https://github.com/Tupidix/DogWalkAPI"
      - icon: "icon-github-line"
-       btnText: "Dépôt de l'app"
+       btnText: "Dépôt de l’app"
        URL: "https://github.com/Tupidix/DogWalkAPP"
     image:
       x: "img/works/DogWalk.png"
@@ -124,7 +124,7 @@ client_and_work:
       outline_in_dark: true
 
   - title: "LabVeilTec — site statique (SSG)"
-    description: "Des articles sur la veille technologique et sa mise en pratique, rédigés pour le cours de veille technologique et publiés sous forme de site statique. C'est avec ce projet que j'ai découvert Hugo, le générateur sur lequel repose ce portfolio.<br><br><b>Rôle :</b> recherche, rédaction et mise en place du site.<br><b>Stack :</b> Hugo, Markdown, GitHub Pages."
+    description: "Des articles sur la veille technologique et sa mise en pratique, rédigés pour le cours de veille technologique et publiés sous forme de site statique. C’est avec ce projet que j’ai découvert Hugo, le générateur sur lequel repose ce portfolio.<br><br><b>Rôle :</b> recherche, rédaction et mise en place du site.<br><b>Stack :</b> Hugo, Markdown, GitHub Pages."
     buttons:
      - icon: "ri:global-line"
        btnText: "Site web"
@@ -135,7 +135,7 @@ client_and_work:
       outline_in_dark: true
 
   - title: "Couleur3 — web app"
-    description: "Une web app pour la radio Couleur3, pour rendre l'écoute plus interactive. Lancée aux RTS Hackdays 2023, où notre équipe a remporté le 3e prix, puis approfondie lors de notre projet de 4e semestre à la HEIG-VD.<br><br><b>Rôle :</b> gestion de projet et développement full-stack.<br><b>Stack :</b> Laravel, Vue.js, Bootstrap, Pusher (temps réel)."
+    description: "Une web app pour la radio Couleur3, pour rendre l’écoute plus interactive. Lancée aux RTS Hackdays 2023, où notre équipe a remporté le 3e prix, puis approfondie lors de notre projet de 4e semestre à la HEIG-VD.<br><br><b>Rôle :</b> gestion de projet et développement full-stack.<br><b>Stack :</b> Laravel, Vue.js, Bootstrap, Pusher (temps réel)."
     buttons:
      - icon: "icon-github-line"
        btnText: "Dépôt GitHub"
@@ -148,7 +148,7 @@ client_and_work:
      _2x: "img/works/Couleur3.png"
 
   - title: "SleepCompare — site de datavisualisation"
-    description: "Un site de visualisation de données qui compare le sommeil de deux personnes, dont l'une souffre d'apnée du sommeil. Réalisé en équipe de 2 pour le cours de D3.js (2e année).<br><br><b>Rôle :</b> traitement des données et soutien au front-end.<br><b>Stack :</b> D3.js, JavaScript, Vite, Netlify."
+    description: "Un site de visualisation de données qui compare le sommeil de deux personnes, dont l’une souffre d’apnée du sommeil. Réalisé en équipe de 2 pour le cours de D3.js (2e année).<br><br><b>Rôle :</b> traitement des données et soutien au front-end.<br><b>Stack :</b> D3.js, JavaScript, Vite, Netlify."
     buttons:
      - icon: "icon-github-line"
        btnText: "Dépôt GitHub"
@@ -162,7 +162,7 @@ client_and_work:
       outline_in_dark: true
 
   - title: "Burgers Lovers — e-commerce"
-    description: "Une boutique en ligne fictive de burgers, réalisée en équipe de 3 lors d'un projet e-commerce de 2e année à la HEIG-VD.<br><br><b>Rôle :</b> plug-ins e-commerce et catalogue produits.<br><b>Stack :</b> WordPress, WooCommerce."
+    description: "Une boutique en ligne fictive de burgers, réalisée en équipe de 3 lors d’un projet e-commerce de 2e année à la HEIG-VD.<br><br><b>Rôle :</b> plug-ins e-commerce et catalogue produits.<br><b>Stack :</b> WordPress, WooCommerce."
     buttons:
      - icon: "ri:file-text-line"
        btnText: "Lire le rapport"
