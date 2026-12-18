@@ -784,7 +784,7 @@ section[id] {
 	}
 }
 
-/* ---------- 24. Portfolio: thin accent line between projects, centred in the gap ----------
+/* ---------- 24. Portfolio: thin accent line (30% of the width) between projects, centred in the gap ----------
    The gap is 72px below 992px and 80px from 992px (collapsed margins of .row--padded). */
 #portfolio .row.work {
 	position: relative;
@@ -794,9 +794,9 @@ section[id] {
 	position: absolute;
 	left: 50%;
 	top: -37px;
-	width: 96px;
+	width: 30%;
 	height: 2px;
-	margin-left: -48px;
+	margin-left: -15%;
 	border-radius: 1px;
 	background-color: var(--accent, #ff6157);
 }
@@ -805,3 +805,48 @@ section[id] {
 		top: -41px;
 	}
 }
+
+/* ---------- 25. Light mode: off-white page and soft black text instead of #fff / #000 ----------
+   Contrast stays about 16:1 (WCAG AAA needs 7:1). The contact card and form stay white. */
+html:not([data-mode="dark"]) {
+	--bg: #faf8f5;
+	--ink: #1c1d1f;
+	--footer: #1c1d1f;
+}
+html:not([data-mode="dark"]) body {
+	background-color: var(--bg);
+	color: var(--ink);
+}
+html:not([data-mode="dark"]) h1,
+html:not([data-mode="dark"]) h2,
+html:not([data-mode="dark"]) h3,
+html:not([data-mode="dark"]) h4,
+html:not([data-mode="dark"]) b,
+html:not([data-mode="dark"]) .display-1,
+html:not([data-mode="dark"]) .lead,
+html:not([data-mode="dark"]) .header .navbar-light .navbar-nav .nav-link,
+html:not([data-mode="dark"]) .header .navbar .nav-item .nav-link,
+html:not([data-mode="dark"]) .header .navbar-brand span:nth-child(2),
+html:not([data-mode="dark"]) .contact__info span {
+	color: var(--ink);
+}
+html:not([data-mode="dark"]) .header--sticky-triggered,
+html:not([data-mode="dark"]) .header.collapse.show::before,
+html:not([data-mode="dark"]) .header.collapsing::before {
+	background-color: var(--bg);
+}
+html:not([data-mode="dark"]) .btn-primary,
+html:not([data-mode="dark"]) .btn-primary:focus {
+	background-color: var(--ink);
+	border-color: var(--ink);
+}
+/* The theme's contact background is an image (white top, black bottom): redraw it in the new colours */
+html:not([data-mode="dark"]) .section--contact {
+	background-image: linear-gradient(to bottom, var(--bg) calc(100% - 212px), var(--footer) calc(100% - 212px));
+	background-repeat: no-repeat;
+	background-position: 0 0;
+}
+html:not([data-mode="dark"]) .footer {
+	background-color: var(--footer);
+}
+
