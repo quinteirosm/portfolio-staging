@@ -726,3 +726,26 @@ section[id] {
 		left: calc(50% - 37.5px);
 	}
 }
+
+/* ---------- 20. Experience on one column (below 768px): CV buttons centred ---------- */
+@media (max-width: 767.98px) {
+	#experience .btn-row {
+		justify-content: center;
+	}
+}
+
+/* ---------- 21. Contact on one column (below 992px): title, send button and details centred ----------
+   The form fields stay left-aligned so that long messages remain easy to read and type. */
+@media (max-width: 991.98px) {
+	#contact h2 {
+		text-align: center;
+	}
+	#contact form .col-12:last-child {
+		display: flex;
+		justify-content: center;
+	}
+	#contact .contact__info {
+		text-align: center;
+		align-items: center;
+	}
+}
