@@ -874,3 +874,14 @@ html:not([data-mode="dark"]) .btn-primary:not(:disabled):not(.disabled):active {
 	border-color: var(--accent, #ff6157);
 }
 
+
+/* ---------- 26. Dark screenshots get a faint light outline in dark mode so their edges stay visible ---------- */
+[data-mode="dark"] .img-outline-dark {
+	filter: drop-shadow(0 0 1px rgba(236, 238, 240, 0.45)) drop-shadow(0 0 12px rgba(236, 238, 240, 0.06));
+}
+
+/* ---------- 27. Dark mode: no pure white either (footer links used #fff) ---------- */
+html[data-mode="dark"],
+[data-mode="dark"] .footer .navbar-nav .nav-item .nav-link {
+	color: var(--ink);
+}

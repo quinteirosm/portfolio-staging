@@ -137,6 +137,7 @@ client_and_work:
     image:
       x: "img/works/LabVeilTec.png"
       _2x: "img/works/LabVeilTec@2x.png"
+      outline_in_dark: true
 
   - title: "Couleur3 — Web App"
     description: "A web app for the radio Couleur3 to make listening more interactive. Started at the RTS Hackdays 2023, where our team won 3rd prize, then developed further as our 4th-semester project at HEIG-VD.<br><br><b>Role:</b> Project management and full-stack development.<br><b>Stack:</b> Laravel, Vue.js, Bootstrap, Pusher (real-time)."

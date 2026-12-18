@@ -1,6 +1,6 @@
 <div class="col-12 work__image">
   <img
-    class="lozad img-responsive{{ if .work.image.invert_in_dark }} img-invert-dark{{ end }}"
+    class="lozad img-responsive{{ if .work.image.invert_in_dark }} img-invert-dark{{ end }}{{ if .work.image.outline_in_dark }} img-outline-dark{{ end }}"
     src="data:image/gif;base64,R0lGODlhBwACAIAAAP///wAAACH5BAEAAAEALAAAAAAHAAIAAAIDjI9YADs="
     data-src="{{ .work.image.x | absURL }}"
     data-srcset="{{ .work.image.x | absURL }} 1x, {{ .work.image._2x | default .work.image.x | absURL }} 2x"
