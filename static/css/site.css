@@ -550,22 +550,38 @@ section[id] {
 	}
 }
 
-/* ---------- 14. Footer: hand-drawn M above the copyright line ---------- */
+/* ---------- 14. Footer: hand-drawn M, copyright and links ----------
+   From 992px the three sit on one row, spread with equal space between them (space-between).
+   Below, they are stacked and centred. */
 .footer__left {
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 10px;
+	display: contents;
+}
+.footer .container {
+	gap: 12px;
 }
 .footer__logo {
 	display: block;
 	height: 40px;
 	width: auto;
+	flex: none;
 	color: var(--accent, #ff6157);
 	fill: currentColor;
 }
-@media (max-width: 991.98px) {
-	.footer__left {
-		align-items: center;
+@media (min-width: 992px) {
+	.footer .container {
+		justify-content: space-between;
+		gap: 24px;
+	}
+	.footer__links {
+		flex: none;
+	}
+}
+/* From 1200px the theme widens the links (20px); the footer keeps the 992-1199px spacing (8px)
+   so that the row fits the 960px content width. */
+@media (min-width: 1200px) {
+	.footer .navbar-nav .nav-item .nav-link {
+		padding-left: 8px;
+		padding-right: 8px;
 	}
 }
 
