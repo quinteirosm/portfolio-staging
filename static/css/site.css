@@ -650,10 +650,8 @@ section[id] {
 
 /* ---------- 17. Hero ----------
    Height: 80% of the screen (more if the content needs it).
-   The text sits a little above the middle of the space below the header: its middle is at 55%
-   from the bottom of that space (45% from the top). The two spacers share the free space 9:11
-   (their bases follow the same ratio, so it stays exact), and the content is raised by
-   5% of its own height so that its middle, not its top, lands on that line. */
+   The text is centred in the space below the header (the header is not counted):
+   two equal spacers share the free space above and below it. */
 :root { --header-h: 64px; }
 @media (min-width: 768px) { :root { --header-h: 79px; } }
 @media (min-width: 992px) { :root { --header-h: 94px; } }
@@ -668,11 +666,8 @@ section[id] {
 	content: "";
 	display: block;
 }
-.rad-showcase::before { flex: 9 1 54px; }
-.rad-showcase::after { flex: 11 1 66px; }
-.rad-showcase > .container {
-	translate: 0 -5%;
-}
+.rad-showcase::before,
+.rad-showcase::after { flex: 1 1 60px; }
 .rad-showcase,
 .rad-showcase + section {
 	margin-top: 0;
