@@ -686,3 +686,15 @@ section[id] {
 .rad-showcase .container p.lead {
 	margin-bottom: 32px;
 }
+
+/* ---------- 18. About: photo vertically centred on the text (side by side from 768px) ---------- */
+@media (min-width: 768px) {
+	#about .row {
+		align-items: center;
+	}
+	#about .about__profile-picture,
+	#about .about__profile-picture img {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+}
