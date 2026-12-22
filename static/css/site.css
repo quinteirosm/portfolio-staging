@@ -1,6 +1,8 @@
 /* Site additions on top of the Raditian theme:
    1. language + colour-mode switches in the header
-   2. dark mode (html[data-mode="dark"], set before first paint in head_custom.html) */
+   2. colours: one set of variables, a light and a dark value each (data-mode set before first paint
+      in head_custom.html). Every colour on the site comes from these variables: no other colour
+      value is written anywhere else in this file, and no rule is written twice for the two modes. */
 
 /* ---------- 1. Header switches ---------- */
 .header .navbar {
@@ -47,18 +49,18 @@
 	min-width: 36px;
 	height: 36px;
 	padding: 0 6px;
-	color: #736c65;
+	color: var(--color-text-subtle);
 	text-decoration: none;
 }
 .lang-switch__item + .lang-switch__item {
-	border-left: 1px solid #e3ddd5;
+	border-left: 1px solid var(--color-line);
 }
 .lang-switch__item.is-current {
-	color: var(--ink, #1c1a18);
+	color: var(--color-text);
 }
 a.lang-switch__item:hover,
 a.lang-switch__item:focus-visible {
-	color: #cf3329;
+	color: var(--color-emphasis);
 	text-decoration: none;
 }
 
@@ -72,20 +74,22 @@ a.lang-switch__item:focus-visible {
 	border: 0;
 	border-radius: 50%;
 	background: transparent;
-	color: var(--ink, #1c1a18);
+	color: var(--color-text);
 	cursor: pointer;
 }
 .theme-toggle:hover {
-	color: #cf3329;
+	color: var(--color-emphasis);
 }
 /* No ring after a mouse or touch click; keyboard users still get the outline below. */
 .theme-toggle:focus:not(:focus-visible),
-.lang-switch__item:focus:not(:focus-visible) {
+.lang-switch__item:focus:not(:focus-visible),
+.header .navbar-toggler:focus:not(:focus-visible) {
 	outline: none;
 }
 .theme-toggle:focus-visible,
-.lang-switch__item:focus-visible {
-	outline: 2px solid #cf3329;
+.lang-switch__item:focus-visible,
+.header .navbar-toggler:focus-visible {
+	outline: 2px solid var(--color-emphasis);
 	outline-offset: 2px;
 }
 .theme-toggle__sun {
@@ -98,130 +102,263 @@ a.lang-switch__item:focus-visible {
 	display: none;
 }
 
-/* ---------- 2. Dark mode: same two colours as light mode, reversed (page #1c1a18, text #faf8f5) ---------- */
+/* ---------- 2. Colours ----------
+   The palette is one pair of colours reversed between the modes (#faf8f5 and #1c1a18) plus the coral.
+   Change a colour here and it changes everywhere; the style guide (charte graphique) uses the same names. */
+:root {
+	color-scheme: light;
+	--color-bg: #faf8f5;                          /* page background */
+	--color-surface: #faf8f5;                     /* contact card, sticky header, open mobile menu */
+	--color-title: #1c1a18;                       /* headings, project names, menu links */
+	--color-text: #1c1a18;                        /* body text */
+	--color-text-muted: #3d3833;                  /* secondary text: dates, diplomas, labels, plain paragraphs */
+	--color-text-subtle: #736c65;                 /* least important: inactive language, field placeholders */
+	--color-emphasis: #cf3329;                    /* coral text: name in the header, companies, hovers, focus ring */
+	--color-accent: #ff6157;                      /* coral decoration: photo, line between projects, footer M, button hover */
+	--color-accent-soft: rgba(255, 97, 87, 0.14); /* education slashes */
+	--color-on-accent: #1c1a18;                   /* text and icons on the coral */
+	--color-btn-bg: #1c1a18;
+	--color-btn-text: #faf8f5;
+	--color-label: #1c1a18;                       /* contact labels (E-mail, LinkedIn, Region) */
+	--color-field-text: #3d3833;                  /* text typed in the form */
+	--color-placeholder: #3d3833;                 /* field placeholders */
+	--color-icon-burger: rgba(0, 0, 0, 0.5);      /* burger menu icon */
+	--color-line: #e3ddd5;                        /* field underline, menu separators, language separator */
+	--color-link-line: rgba(28, 26, 24, 0.5);     /* underline of links in text (e-mail, LinkedIn) */
+	--color-nav-line: rgba(28, 26, 24, 0.6);      /* animated underline of menu links */
+	--color-footer-bg: #1c1a18;
+	--color-footer-text: #faf8f5;
+	--color-footer-muted: rgba(250, 248, 245, 0.6);
+	--color-footer-border: #1c1a18;
+	--footer-border-width: 0;                     /* line above the footer: none in light mode */
+	--color-selection-bg: #cf3329;
+	--color-selection-text: #faf8f5;
+	--color-success-bg: #eaf6ef;
+	--color-success-text: #14532d;
+	--color-success-border: #1f9d55;
+	--color-error-bg: #fdecea;
+	--color-error-text: #7f1d1d;
+	--color-error-border: #c0392b;
+	--color-link-hover: rgba(28, 26, 24, 0.7);    /* links in text, on hover */
+	--shadow-header: 0 0 30px 0 rgba(0, 0, 0, 0.1);
+	--shadow-menu: none;                          /* open mobile menu */
+	--shadow-contact: 0 42px 34px -16px rgba(0, 0, 0, 0.3);
+	--filter-visual: drop-shadow(0 4px 8px rgba(28, 26, 24, 0.3));    /* project visuals */
+	--filter-visual-outlined: var(--filter-visual);                    /* dark screenshots: same in light mode */
+	--filter-visual-inverted: var(--filter-visual);                    /* black logo (Global ID): same in light mode */
+}
 [data-mode="dark"] {
 	color-scheme: dark;
-	--bg: #1c1a18;
-	--surface: #262321;
-	--ink: #faf8f5;
-	--ink-soft: #c9c3bb;
-	--line: #3a3632;
-	--accent: #ff6157;
+	--color-bg: #1c1a18;
+	--color-surface: #262321;
+	--color-title: #faf8f5;
+	--color-text: #faf8f5;
+	--color-text-muted: #c9c3bb;
+	--color-text-subtle: #968e86;
+	--color-emphasis: #ff6157;
+	--color-accent: #ff6157;
+	--color-accent-soft: rgba(255, 97, 87, 0.16);
+	--color-on-accent: #1c1a18;
+	--color-btn-bg: #faf8f5;
+	--color-btn-text: #1c1a18;
+	--color-label: #c9c3bb;
+	--color-field-text: #faf8f5;
+	--color-placeholder: #968e86;
+	--color-icon-burger: #faf8f5;
+	--color-line: #3a3632;
+	--color-link-line: rgba(250, 248, 245, 0.5);
+	--color-nav-line: rgba(250, 248, 245, 0.6);
+	--color-footer-bg: #141311;
+	--color-footer-text: #faf8f5;
+	--color-footer-muted: rgba(250, 248, 245, 0.6);
+	--color-footer-border: #3a3632;
+	--footer-border-width: 1px;
+	--color-selection-bg: #ff6157;
+	--color-selection-text: #faf8f5;
+	--color-success-bg: #16261d;
+	--color-success-text: #b7e4c7;
+	--color-success-border: #1f9d55;
+	--color-error-bg: #2a1715;
+	--color-error-text: #f5c6c0;
+	--color-error-border: #c0392b;
+	--color-link-hover: #c9c3bb;
+	--shadow-header: 0 0 30px 0 rgba(0, 0, 0, 0.5);
+	--shadow-menu: 0 0 30px 0 rgba(0, 0, 0, 0.5);
+	--shadow-contact: 0 42px 34px -16px rgba(0, 0, 0, 0.6);
+	--filter-visual: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+	--filter-visual-outlined: drop-shadow(0 0 1px rgba(250, 248, 245, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+	--filter-visual-inverted: invert(1) hue-rotate(180deg) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
 
-[data-mode="dark"] body,
-html[data-mode="dark"] body {
-	background-color: var(--bg);
-	color: var(--ink);
+/* Page and text ("html body": the theme sets body text with that selector) */
+html,
+html body {
+	background-color: var(--color-bg);
+	color: var(--color-text);
 }
-[data-mode="dark"] h1,
-[data-mode="dark"] h2,
-[data-mode="dark"] h3,
-[data-mode="dark"] h4,
-[data-mode="dark"] .display-1,
-[data-mode="dark"] .lead,
-[data-mode="dark"] .education__title,
-[data-mode="dark"] .experience__title,
-[data-mode="dark"] b {
-	color: var(--ink);
+h1,
+h2,
+h3,
+h4,
+.h1,
+.h2,
+.h3,
+.h4,
+b,
+.display-1,
+.education__title,
+.experience__title,
+.header .navbar-brand,
+.header .navbar .nav-item .nav-link,
+.header .navbar-light .navbar-nav .nav-link {
+	color: var(--color-title);
 }
-[data-mode="dark"] p,
-[data-mode="dark"] .education__date,
-[data-mode="dark"] .education__degree,
-[data-mode="dark"] .experience__date,
-[data-mode="dark"] .contact__info h4 {
-	color: var(--ink-soft);
+.lead,
+.contact__info span {
+	color: var(--color-text);
 }
-[data-mode="dark"] .experience__company,
-[data-mode="dark"] .header .navbar-brand span:first-child {
-	color: var(--accent);
+p,
+.education__date,
+.education__degree,
+.experience__date {
+	color: var(--color-text-muted);
 }
-[data-mode="dark"] span a,
-[data-mode="dark"] .contact__info span {
-	color: var(--ink);
-	border-bottom-color: rgba(255, 255, 255, 0.5);
+.contact__info h4 {
+	color: var(--color-label);
 }
-[data-mode="dark"] span a:hover {
-	color: var(--ink-soft);
+.experience__company,
+.header .navbar-brand span:first-child {
+	color: var(--color-emphasis);
+}
+span a {
+	color: var(--color-text);
+	border-bottom-color: var(--color-link-line);
+}
+span a:hover {
+	color: var(--color-link-hover);
+}
+::selection {
+	background-color: var(--color-selection-bg);
+	color: var(--color-selection-text);
+}
+html body ::selection {
+	background-color: var(--color-selection-bg);
+	color: var(--color-selection-text);
 }
 
 /* Header and mobile menu */
-[data-mode="dark"] .header--sticky-triggered,
-[data-mode="dark"] .header.collapse.show::before,
-[data-mode="dark"] .header.collapsing::before {
-	background-color: var(--surface);
-	box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.5);
+.header--sticky-triggered,
+.header.collapse.show::before,
+.header.collapsing::before {
+	background-color: var(--color-surface);
 }
-[data-mode="dark"] .header .navbar .nav-item .nav-link,
-[data-mode="dark"] .header .navbar-light .navbar-nav .nav-link {
-	color: var(--ink);
+.header--sticky-triggered {
+	box-shadow: var(--shadow-header);
 }
-[data-mode="dark"] .header .navbar .nav-item .nav-link::after {
-	background-color: rgba(250, 248, 245, 0.6);
+.header.collapse.show::before,
+.header.collapsing::before {
+	box-shadow: var(--shadow-menu);
 }
-[data-mode="dark"] .header .navbar-toggler-icon,
-[data-mode="dark"] .navbar-light .navbar-toggler-icon {
-	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(250, 248, 245, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+.header .navbar .nav-item .nav-link::after {
+	background-color: var(--color-nav-line);
 }
-[data-mode="dark"] .theme-toggle,
-[data-mode="dark"] .lang-switch__item.is-current {
-	color: var(--ink);
+.header .navbar-toggler,
+.navbar-light .navbar-toggler {
+	color: var(--color-icon-burger);
 }
-[data-mode="dark"] .lang-switch__item {
-	color: #968e86;
+/* Burger icon drawn as a mask, so it takes the text colour (an SVG background cannot use variables) */
+.header .navbar-toggler-icon,
+.navbar-light .navbar-toggler-icon {
+	background-image: none !important;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% 100% no-repeat;
 }
-[data-mode="dark"] .lang-switch__item + .lang-switch__item {
-	border-left-color: var(--line);
+.theme-toggle svg {
+	fill: currentColor;
 }
 
-/* Buttons: inverted (light on dark) */
-[data-mode="dark"] .btn-primary {
-	color: var(--bg);
-	background-color: var(--ink);
-	border-color: var(--ink);
+/* Buttons */
+.btn-primary,
+.btn-primary:focus {
+	color: var(--color-btn-text);
+	background-color: var(--color-btn-bg);
+	border-color: var(--color-btn-bg);
 }
-[data-mode="dark"] .btn-primary:focus {
-	color: var(--bg);
-	background-color: var(--ink);
-	border-color: var(--ink);
+.btn-primary:hover,
+.btn-primary:not(:disabled):not(.disabled):active {
+	color: var(--color-on-accent);
+	background-color: var(--color-accent);
+	border-color: var(--color-accent);
+}
+.btn-primary:not(:disabled):not(.disabled):active:focus,
+.btn-primary:focus {
+	box-shadow: none;
 }
 
 /* Education slashes */
-
-/* Contact card and form */
-[data-mode="dark"] .section--contact .container {
-	background-color: var(--surface);
-	box-shadow: 0 42px 34px -16px rgba(0, 0, 0, 0.6);
+.education::before {
+	background-color: var(--color-accent-soft);
 }
-[data-mode="dark"] .section--contact {
+
+/* Contact card and form. The theme's dark band behind the card is gone: the footer starts below it. */
+.section--contact {
 	background-image: none;
 }
-[data-mode="dark"] input,
-[data-mode="dark"] textarea {
+.section--contact .container {
+	background-color: var(--color-surface);
+	box-shadow: var(--shadow-contact);
+}
+input[type],
+textarea {
 	background-color: transparent;
-	color: var(--ink);
-	border-bottom-color: var(--line);
+	color: var(--color-field-text);
+	border-bottom-color: var(--color-line);
 }
-[data-mode="dark"] input::placeholder,
-[data-mode="dark"] textarea::placeholder {
-	color: #968e86;
+input[type]::placeholder,
+textarea::placeholder {
+	color: var(--color-placeholder);
 }
-
-/* Footer: already dark; lift it off the page background */
-[data-mode="dark"] .footer {
-	background-color: #141311;
-	border-top: 1px solid var(--line);
+.contact__sent {
+	background-color: var(--color-success-bg);
+	color: var(--color-success-text);
 }
-
-/* Logos drawn in black (Global ID) turn light in dark mode */
-[data-mode="dark"] .img-invert-dark {
-	filter: invert(1) hue-rotate(180deg);
+.contact__error {
+	background-color: var(--color-error-bg);
+	color: var(--color-error-text);
 }
 
-/* Text selection */
-[data-mode="dark"] ::selection {
-	background-color: var(--accent);
-	color: #faf8f5;
+/* Footer */
+.footer {
+	background-color: var(--color-footer-bg);
+	border-top: var(--footer-border-width) solid var(--color-footer-border);
+}
+.footer .navbar-nav .nav-item .nav-link,
+.footer .navbar-nav .nav-item .nav-link:hover {
+	color: var(--color-footer-text);
+}
+.footer__copy {
+	color: var(--color-footer-muted);
+}
+.footer__logo {
+	color: var(--color-accent);
+}
+
+/* Accent decorations */
+#about .about__profile-picture img {
+	background-color: var(--color-accent);
+}
+
+/* Project visuals: soft drop shadow that follows the image's shape (logos get it around their letters).
+   In dark mode, dark screenshots also get a faint light outline and the black Global ID logo is inverted. */
+.work__image img {
+	filter: var(--filter-visual);
+}
+.work__image img.img-outline-dark {
+	filter: var(--filter-visual-outlined);
+}
+.work__image img.img-invert-dark {
+	filter: var(--filter-visual-inverted);
 }
 
 /* Smooth colour change when toggling, but not on first paint or for reduced motion */
@@ -294,14 +431,8 @@ html[data-mode="dark"] body {
 .contact__sent {
 	margin-bottom: 24px;
 	padding: 14px 18px;
-	border-left: 3px solid #1f9d55;
-	background: #eaf6ef;
-	color: #14532d;
+	border-left: 3px solid var(--color-success-border);
 	font-weight: 600;
-}
-[data-mode="dark"] .contact__sent {
-	background: #16261d;
-	color: #b7e4c7;
 }
 
 /* ---------- 5. Portfolio descriptions: context, Role and Stack as paragraphs, half a line apart ---------- */
@@ -338,14 +469,8 @@ section[id] {
 .contact__error {
 	margin-bottom: 24px;
 	padding: 14px 18px;
-	border-left: 3px solid #c0392b;
-	background: #fdecea;
-	color: #7f1d1d;
+	border-left: 3px solid var(--color-error-border);
 	font-weight: 600;
-}
-[data-mode="dark"] .contact__error {
-	background: #2a1715;
-	color: #f5c6c0;
 }
 .contact form[aria-busy="true"] button[type="submit"] {
 	opacity: 0.6;
@@ -375,7 +500,6 @@ section[id] {
 
 /* Profile photo on an accent background (the PNG is a transparent cut-out) */
 #about .about__profile-picture img {
-	background-color: var(--accent, #ff6157);
 	border-radius: 24px;
 }
 
@@ -395,22 +519,8 @@ section[id] {
 	margin-left: 8px;
 	margin-right: 0;
 }
-.btn-primary:hover,
-.btn-primary:not(:disabled):not(.disabled):active,
-[data-mode="dark"] .btn-primary:hover,
-[data-mode="dark"] .btn-primary:not(:disabled):not(.disabled):active {
-	color: #1c1a18;
-	background-color: var(--accent, #ff6157);
-	border-color: var(--accent, #ff6157);
-}
 
-/* Education: accent-tinted slashes, more room between the three columns */
-.education::before {
-	background-color: rgba(255, 97, 87, 0.14);
-}
-[data-mode="dark"] .education::before {
-	background-color: rgba(255, 97, 87, 0.16);
-}
+/* Education: more room between the three columns */
 @media (min-width: 768px) {
 	#education .education {
 		padding-right: 24px;
@@ -471,10 +581,10 @@ section[id] {
 	}
 	.header .navbar .nav-item {
 		width: 100%;
-		border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+		border-bottom: 1px solid var(--color-line);
 	}
 	.header .navbar .nav-item:first-child {
-		border-top: 1px solid rgba(0, 0, 0, 0.1);
+		border-top: 1px solid var(--color-line);
 	}
 	.header .navbar .nav-item .nav-link {
 		font-size: 18px;
@@ -542,11 +652,11 @@ section[id] {
 		margin: 0;
 	}
 }
-/* Collapsed (burger) menu, below 1080px, in dark mode: visible separators between the links */
+/* Collapsed (burger) menu, below 1080px: separators between the links */
 @media (max-width: 1079.98px) {
-	[data-mode="dark"] .header .navbar .nav-item,
-	[data-mode="dark"] .header .navbar .nav-item:first-child {
-		border-color: var(--line);
+	.header .navbar .nav-item,
+	.header .navbar .nav-item:first-child {
+		border-color: var(--color-line);
 	}
 }
 
@@ -564,7 +674,6 @@ section[id] {
 	height: 40px;
 	width: auto;
 	flex: none;
-	color: var(--accent, #ff6157);
 	fill: currentColor;
 }
 @media (min-width: 992px) {
@@ -788,111 +897,10 @@ section[id] {
 	height: 2px;
 	margin-left: -15%;
 	border-radius: 1px;
-	background-color: var(--accent, #ff6157);
+	background-color: var(--color-accent);
 }
 @media (min-width: 992px) {
 	#portfolio .row.work + .row.work::before {
 		top: -41px;
 	}
 }
-
-/* ---------- 25. Light mode: off-white page and soft black text instead of #fff / #000 ----------
-   Contrast stays about 16:1 (WCAG AAA needs 7:1). The contact card and form stay white. */
-html:not([data-mode="dark"]) {
-	--bg: #faf8f5;
-	--ink: #1c1a18;
-	--footer: #1c1a18;
-}
-html:not([data-mode="dark"]) body {
-	background-color: var(--bg);
-	color: var(--ink);
-}
-html:not([data-mode="dark"]) h1,
-html:not([data-mode="dark"]) h2,
-html:not([data-mode="dark"]) h3,
-html:not([data-mode="dark"]) h4,
-html:not([data-mode="dark"]) b,
-html:not([data-mode="dark"]) .display-1,
-html:not([data-mode="dark"]) .lead,
-html:not([data-mode="dark"]) .header .navbar-light .navbar-nav .nav-link,
-html:not([data-mode="dark"]) .header .navbar .nav-item .nav-link,
-html:not([data-mode="dark"]) .header .navbar-brand span:nth-child(2),
-html:not([data-mode="dark"]) .contact__info span {
-	color: var(--ink);
-}
-html:not([data-mode="dark"]) .header--sticky-triggered,
-html:not([data-mode="dark"]) .header.collapse.show::before,
-html:not([data-mode="dark"]) .header.collapsing::before {
-	background-color: var(--bg);
-}
-html:not([data-mode="dark"]) .btn-primary,
-html:not([data-mode="dark"]) .btn-primary:focus {
-	background-color: var(--ink);
-	border-color: var(--ink);
-}
-/* The theme put a dark band behind the bottom of the contact card; like dark mode, the footer now starts below the card */
-html:not([data-mode="dark"]) .section--contact {
-	background-image: none;
-}
-html:not([data-mode="dark"]) .footer {
-	background-color: var(--footer);
-}
-/* No pure white left in light mode: button text and icons, footer links, contact card, form and selection
-   use the same warm off-white as the page. The contact card keeps its shadow to stand out. */
-html:not([data-mode="dark"]) .btn-primary,
-html:not([data-mode="dark"]) .btn-primary:focus,
-html:not([data-mode="dark"]) .footer .navbar-nav .nav-item .nav-link,
-html:not([data-mode="dark"]) .footer .navbar-nav .nav-item .nav-link:hover {
-	color: var(--bg);
-}
-html:not([data-mode="dark"]) .section--contact .container {
-	background-color: var(--bg);
-}
-html:not([data-mode="dark"]) input,
-html:not([data-mode="dark"]) textarea {
-	background-color: transparent;
-}
-html body ::selection {
-	color: #faf8f5;
-}
-html:not([data-mode="dark"]) .btn-primary:hover,
-html:not([data-mode="dark"]) .btn-primary:not(:disabled):not(.disabled):active {
-	color: var(--ink);
-	background-color: var(--accent, #ff6157);
-	border-color: var(--accent, #ff6157);
-}
-
-
-/* ---------- 26. Project visuals: soft drop shadow on every image (follows the image's shape, so logos
-   get a shadow around their letters). Dark screenshots also get a faint light outline in dark mode. ---------- */
-.work__image img {
-	filter: drop-shadow(0 4px 8px rgba(28, 26, 24, 0.3));
-}
-[data-mode="dark"] .work__image img {
-	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-}
-[data-mode="dark"] .work__image img.img-outline-dark {
-	filter: drop-shadow(0 0 1px rgba(250, 248, 245, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-}
-[data-mode="dark"] .work__image img.img-invert-dark {
-	filter: invert(1) hue-rotate(180deg) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-}
-
-/* ---------- 27. Dark mode: no pure white either (footer links used #fff) ---------- */
-html[data-mode="dark"],
-[data-mode="dark"] .footer .navbar-nav .nav-item .nav-link {
-	color: var(--ink);
-}
-
-/* ---------- 28. Last pure blacks: theme links in text (e-mail, LinkedIn) and the theme-toggle icon ---------- */
-html:not([data-mode="dark"]) span a {
-	color: var(--ink);
-	border-bottom-color: rgba(28, 26, 24, 0.5);
-}
-html:not([data-mode="dark"]) span a:hover {
-	color: rgba(28, 26, 24, 0.7);
-}
-.theme-toggle svg {
-	fill: currentColor;
-}
-
