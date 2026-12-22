@@ -9384,7 +9384,7 @@ p {
 	font-size: 16px;
 	font-weight: 300;
 	line-height: 28px;
-	color: #333;
+	color: #3d3833;
 }
 p + p {
 	margin-top: -12px;
@@ -9440,7 +9440,7 @@ span a:hover {
 .btn-primary:not(:disabled):not(.disabled):active:focus,
 .show > .btn-frameless.dropdown-toggle:focus,
 .show > .btn-primary.dropdown-toggle:focus {
-	box-shadow: 0 0 0 0.2rem rgba(233, 62, 52, 0.5);
+	box-shadow: 0 0 0 0.2rem rgba(207, 51, 41, 0.5);
 }
 .btn {
 	display: -webkit-inline-box;
@@ -9671,7 +9671,7 @@ span a:hover {
 	font-size: 16px;
 	font-weight: 300;
 	line-height: 2;
-	color: #333;
+	color: #3d3833;
 }
 .contact__info span {
 	font-size: 14px;
@@ -9698,9 +9698,9 @@ textarea {
 	font-size: 16px;
 	font-weight: 300;
 	line-height: 2;
-	color: #333;
+	color: #3d3833;
 	border: none;
-	border-bottom: 1px solid #dbe0e4;
+	border-bottom: 1px solid #e3ddd5;
 }
 .education__date,
 .experience__date {
@@ -9708,19 +9708,19 @@ textarea {
 }
 input[type="text"]::-webkit-input-placeholder,
 input[type="email"]::-webkit-input-placeholder {
-	color: #333;
+	color: #3d3833;
 }
 input[type="text"]::-moz-placeholder,
 input[type="email"]::-moz-placeholder {
-	color: #333;
+	color: #3d3833;
 }
 input[type="text"]::-ms-input-placeholder,
 input[type="email"]::-ms-input-placeholder {
-	color: #333;
+	color: #3d3833;
 }
 input[type="text"]::placeholder,
 input[type="email"]::placeholder {
-	color: #333;
+	color: #3d3833;
 }
 .rad-subscription-group {
 	margin-top: 30px;
@@ -9819,7 +9819,7 @@ input[type="email"]::placeholder {
 	position: relative;
 	font-size: 14px;
 	font-weight: 300;
-	color: #333;
+	color: #3d3833;
 	z-index: 2;
 }
 .education__title {
@@ -9832,7 +9832,7 @@ input[type="email"]::placeholder {
 .experience__date {
 	font-size: 14px;
 	font-weight: 300;
-	color: #333;
+	color: #3d3833;
 	z-index: 2;
 	position: relative;
 }
@@ -9878,7 +9878,7 @@ html body {
 .experience__company {
 	font-size: 14px;
 	font-weight: 700;
-	color: #e93e34;
+	color: #cf3329;
 }
 .clients {
 	display: -webkit-box;
@@ -9967,7 +9967,7 @@ html body {
 .testimonial__author-info span {
 	font-size: 14px;
 	font-weight: 700;
-	color: #e93e34;
+	color: #cf3329;
 }
 html {
 	height: 100%;
@@ -9984,11 +9984,11 @@ html body {
 		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 html body ::-moz-selection {
-	background-color: #e93e34;
+	background-color: #cf3329;
 	color: #fff;
 }
 html body ::selection {
-	background-color: #e93e34;
+	background-color: #cf3329;
 	color: #fff;
 }
 input[type="text"]:focus,
@@ -10010,7 +10010,7 @@ textarea:focus {
 	width: 100%;
 	height: 1px;
 	max-width: 1170px;
-	background-color: #dbe0e4;
+	background-color: #e3ddd5;
 	-webkit-transform: translateX(-50%);
 	transform: translateX(-50%);
 }
@@ -10235,7 +10235,7 @@ textarea:focus {
 	font-size: 25px;
 	font-weight: 900;
 	letter-spacing: -1.17px;
-	color: #e93e34;
+	color: #cf3329;
 }
 @media (min-width: 768px) {
 	.header .navbar-brand img {
@@ -10468,7 +10468,7 @@ textarea:focus {
 	}
 }
 .footer__copy {
-	color: rgba(255, 255, 255, 0.6);
+	color: rgba(250, 248, 245, 0.6);
 	white-space: nowrap;
 	font-size: 12px;
 	font-weight: 300;

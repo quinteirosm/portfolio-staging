@@ -58,7 +58,7 @@
 }
 a.lang-switch__item:hover,
 a.lang-switch__item:focus-visible {
-	color: #e93e34;
+	color: #cf3329;
 	text-decoration: none;
 }
 
@@ -76,7 +76,7 @@ a.lang-switch__item:focus-visible {
 	cursor: pointer;
 }
 .theme-toggle:hover {
-	color: #e93e34;
+	color: #cf3329;
 }
 /* No ring after a mouse or touch click; keyboard users still get the outline below. */
 .theme-toggle:focus:not(:focus-visible),
@@ -85,7 +85,7 @@ a.lang-switch__item:focus-visible {
 }
 .theme-toggle:focus-visible,
 .lang-switch__item:focus-visible {
-	outline: 2px solid #e93e34;
+	outline: 2px solid #cf3329;
 	outline-offset: 2px;
 }
 .theme-toggle__sun {
@@ -157,7 +157,7 @@ html[data-mode="dark"] body {
 	color: var(--ink);
 }
 [data-mode="dark"] .header .navbar .nav-item .nav-link::after {
-	background-color: rgba(255, 255, 255, 0.6);
+	background-color: rgba(250, 248, 245, 0.6);
 }
 [data-mode="dark"] .header .navbar-toggler-icon,
 [data-mode="dark"] .navbar-light .navbar-toggler-icon {
