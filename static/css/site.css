@@ -103,83 +103,105 @@ a.lang-switch__item:focus-visible {
 }
 
 /* ---------- 2. Colours ----------
-   The palette is one pair of colours reversed between the modes (#faf8f5 and #1c1a18) plus the coral.
-   Change a colour here and it changes everywhere; the style guide (charte graphique) uses the same names. */
+   Two levels:
+   - the palette (--palette-*): the only colour values written in this file. To change the site's
+     colours, change them here and nothing else. The share image, touch icon and favicons are made
+     from the same values by tools/brand-images.mjs.
+   - the roles (--color-*, --shadow-*, --filter-*): what each colour is used for, with a light and a
+     dark value. Roles only point to the palette, so they follow it; transparent shades are mixed from
+     it (color-mix) instead of repeating its numbers. Every colour rule below uses a role.
+   The style guide (charte graphique) uses the same names. tools/check-colors.mjs checks all this. */
 :root {
+	/* Palette */
+	--palette-paper: #faf8f5;        /* warm off-white: light page, dark text */
+	--palette-ink: #1c1a18;          /* warm black: light text, dark page */
+	--palette-coral: #ff6157;        /* brand coral */
+	--palette-coral-deep: #cf3329;   /* coral readable as text on paper */
+	--palette-ink-soft: #3d3833;     /* secondary text on paper */
+	--palette-paper-soft: #c9c3bb;   /* secondary text on ink */
+	--palette-stone: #736c65;        /* least important text on paper */
+	--palette-stone-light: #968e86;  /* least important text on ink */
+	--palette-sand: #e3ddd5;         /* lines on paper */
+	--palette-ink-line: #3a3632;     /* lines on ink */
+	--palette-ink-raised: #262321;   /* cards and header on ink */
+	--palette-ink-deep: #141311;     /* footer below an ink page */
+	--palette-shadow: #000000;       /* base of the shadows (only ever used transparent) */
+	--palette-success: #1f9d55;
+	--palette-success-light: #eaf6ef;
+	--palette-success-deep: #14532d;
+	--palette-success-dark-bg: #16261d;
+	--palette-success-dark-text: #b7e4c7;
+	--palette-error: #c0392b;
+	--palette-error-light: #fdecea;
+	--palette-error-deep: #7f1d1d;
+	--palette-error-dark-bg: #2a1715;
+	--palette-error-dark-text: #f5c6c0;
+
+	/* Roles, light mode */
 	color-scheme: light;
-	--color-bg: #faf8f5;                          /* page background */
-	--color-surface: #faf8f5;                     /* contact card, sticky header, open mobile menu */
-	--color-title: #1c1a18;                       /* headings, project names, menu links */
-	--color-text: #1c1a18;                        /* body text */
-	--color-text-muted: #3d3833;                  /* secondary text: dates, diplomas, contact labels, plain paragraphs, links on hover */
-	--color-text-subtle: #736c65;                 /* least important: inactive language, field placeholders */
-	--color-emphasis: #cf3329;                    /* coral text: name in the header, companies, hovers, focus ring */
-	--color-accent: #ff6157;                      /* coral decoration: photo, line between projects, footer M, button hover */
-	--color-accent-soft: rgba(255, 97, 87, 0.14); /* education slashes */
-	--color-on-accent: #1c1a18;                   /* text and icons on the coral */
-	--color-btn-bg: #1c1a18;
-	--color-btn-text: #faf8f5;
-	--color-placeholder: #3d3833;                 /* field placeholders */
-	--color-line: #e3ddd5;                        /* field underline, menu separators, language separator */
-	--color-link-line: rgba(28, 26, 24, 0.5);     /* underline of links in text (e-mail, LinkedIn) */
-	--color-nav-line: rgba(28, 26, 24, 0.6);      /* animated underline of menu links */
-	--color-footer-bg: #1c1a18;
-	--color-footer-text: #faf8f5;
-	--color-footer-muted: rgba(250, 248, 245, 0.6);
-	--color-footer-border: #1c1a18;
-	--footer-border-width: 0;                     /* line above the footer: none in light mode */
-	--color-selection-bg: #cf3329;
-	--color-selection-text: #faf8f5;
-	--color-success-bg: #eaf6ef;
-	--color-success-text: #14532d;
-	--color-success-border: #1f9d55;
-	--color-error-bg: #fdecea;
-	--color-error-text: #7f1d1d;
-	--color-error-border: #c0392b;
-	--shadow-header: 0 0 30px 0 rgba(0, 0, 0, 0.1);
-	--shadow-menu: none;                          /* open mobile menu */
-	--shadow-contact: 0 42px 34px -16px rgba(0, 0, 0, 0.3);
-	--filter-visual: drop-shadow(0 4px 8px rgba(28, 26, 24, 0.3));    /* project visuals */
-	--filter-visual-outlined: var(--filter-visual);                    /* dark screenshots: same in light mode */
-	--filter-visual-inverted: var(--filter-visual);                    /* black logo (Global ID): same in light mode */
+	--color-bg: var(--palette-paper);                 /* page background */
+	--color-surface: var(--palette-paper);            /* contact card, sticky header, open mobile menu */
+	--color-title: var(--palette-ink);                /* headings, project names, menu links */
+	--color-text: var(--palette-ink);                 /* body text, typed text, burger icon */
+	--color-text-muted: var(--palette-ink-soft);      /* dates, diplomas, contact labels, plain paragraphs, links on hover */
+	--color-text-subtle: var(--palette-stone);        /* inactive language */
+	--color-emphasis: var(--palette-coral-deep);      /* coral text: header name, companies, hovers, focus ring */
+	--color-accent: var(--palette-coral);             /* coral decoration: photo, line between projects, footer M, button hover */
+	--color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);  /* education slashes */
+	--color-on-accent: var(--palette-ink);            /* text and icons on the coral */
+	--color-btn-bg: var(--color-text);
+	--color-btn-text: var(--color-bg);
+	--color-placeholder: var(--color-text-muted);     /* field placeholders */
+	--color-line: var(--palette-sand);                /* field underline, menu and language separators */
+	--color-link-line: color-mix(in srgb, var(--color-text) 50%, transparent);  /* underline of links in text */
+	--color-nav-line: color-mix(in srgb, var(--color-text) 60%, transparent);   /* animated underline of menu links */
+	--color-footer-bg: var(--palette-ink);
+	--color-footer-text: var(--palette-paper);
+	--color-footer-muted: color-mix(in srgb, var(--color-footer-text) 60%, transparent);  /* copyright */
+	--color-footer-border: var(--color-footer-bg);
+	--footer-border-width: 0;                         /* line above the footer: none in light mode */
+	--color-selection-bg: var(--color-emphasis);
+	--color-selection-text: var(--palette-paper);
+	--color-success-bg: var(--palette-success-light);
+	--color-success-text: var(--palette-success-deep);
+	--color-success-border: var(--palette-success);
+	--color-error-bg: var(--palette-error-light);
+	--color-error-text: var(--palette-error-deep);
+	--color-error-border: var(--palette-error);
+	--shadow-header: 0 0 30px 0 color-mix(in srgb, var(--palette-shadow) 10%, transparent);
+	--shadow-menu: none;                              /* open mobile menu */
+	--shadow-contact: 0 42px 34px -16px color-mix(in srgb, var(--palette-shadow) 30%, transparent);
+	--filter-visual: drop-shadow(0 4px 8px color-mix(in srgb, var(--palette-ink) 30%, transparent));  /* project visuals */
+	--filter-visual-outlined: var(--filter-visual);   /* dark screenshots: same as the others in light mode */
+	--filter-visual-inverted: var(--filter-visual);   /* black logo (Global ID): same as the others in light mode */
 }
+/* Roles, dark mode: the same two colours reversed. Roles not repeated here (buttons, link and menu
+   underlines, copyright, selection, message borders) are worked out from the dark values above. */
 [data-mode="dark"] {
 	color-scheme: dark;
-	--color-bg: #1c1a18;
-	--color-surface: #262321;
-	--color-title: #faf8f5;
-	--color-text: #faf8f5;
-	--color-text-muted: #c9c3bb;
-	--color-text-subtle: #968e86;
-	--color-emphasis: #ff6157;
-	--color-accent: #ff6157;
-	--color-accent-soft: rgba(255, 97, 87, 0.16);
-	--color-on-accent: #1c1a18;
-	--color-btn-bg: #faf8f5;
-	--color-btn-text: #1c1a18;
-	--color-placeholder: #968e86;
-	--color-line: #3a3632;
-	--color-link-line: rgba(250, 248, 245, 0.5);
-	--color-nav-line: rgba(250, 248, 245, 0.6);
-	--color-footer-bg: #141311;
-	--color-footer-text: #faf8f5;
-	--color-footer-muted: rgba(250, 248, 245, 0.6);
-	--color-footer-border: #3a3632;
+	--color-bg: var(--palette-ink);
+	--color-surface: var(--palette-ink-raised);
+	--color-title: var(--palette-paper);
+	--color-text: var(--palette-paper);
+	--color-text-muted: var(--palette-paper-soft);
+	--color-text-subtle: var(--palette-stone-light);
+	--color-emphasis: var(--palette-coral);
+	--color-accent-soft: color-mix(in srgb, var(--color-accent) 16%, transparent);
+	--color-placeholder: var(--color-text-subtle);
+	--color-line: var(--palette-ink-line);
+	--color-footer-bg: var(--palette-ink-deep);
+	--color-footer-border: var(--color-line);
 	--footer-border-width: 1px;
-	--color-selection-bg: #ff6157;
-	--color-selection-text: #faf8f5;
-	--color-success-bg: #16261d;
-	--color-success-text: #b7e4c7;
-	--color-success-border: #1f9d55;
-	--color-error-bg: #2a1715;
-	--color-error-text: #f5c6c0;
-	--color-error-border: #c0392b;
-	--shadow-header: 0 0 30px 0 rgba(0, 0, 0, 0.5);
-	--shadow-menu: 0 0 30px 0 rgba(0, 0, 0, 0.5);
-	--shadow-contact: 0 42px 34px -16px rgba(0, 0, 0, 0.6);
-	--filter-visual: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-	--filter-visual-outlined: drop-shadow(0 0 1px rgba(250, 248, 245, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-	--filter-visual-inverted: invert(1) hue-rotate(180deg) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+	--color-success-bg: var(--palette-success-dark-bg);
+	--color-success-text: var(--palette-success-dark-text);
+	--color-error-bg: var(--palette-error-dark-bg);
+	--color-error-text: var(--palette-error-dark-text);
+	--shadow-header: 0 0 30px 0 color-mix(in srgb, var(--palette-shadow) 50%, transparent);
+	--shadow-menu: var(--shadow-header);
+	--shadow-contact: 0 42px 34px -16px color-mix(in srgb, var(--palette-shadow) 60%, transparent);
+	--filter-visual: drop-shadow(0 6px 14px color-mix(in srgb, var(--palette-shadow) 60%, transparent));
+	--filter-visual-outlined: drop-shadow(0 0 1px color-mix(in srgb, var(--palette-paper) 45%, transparent)) var(--filter-visual);
+	--filter-visual-inverted: invert(1) hue-rotate(180deg) var(--filter-visual);
 }
 
 /* Page and text ("html body": the theme sets body text with that selector) */

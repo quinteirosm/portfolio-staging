@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-320 0 2256 2256" fill="#ff6157" color="#ff6157"><g stroke="#ff6157" stroke-width="500" stroke-linejoin="round" transform="translate(0.000000,2256.000000) scale(0.100000,-0.100000)"
-fill="#ff6157" stroke="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-320 0 2256 2256">
+<g transform="translate(0,2256) scale(0.1,-0.1)" fill="#ff6157" stroke="#ff6157" stroke-width="500" stroke-linejoin="round">
 <path d="M6295 20423 c-49 -8 -136 -21 -193 -29 -98 -14 -222 -47 -382 -100
 -41 -14 -113 -36 -159 -50 -46 -14 -105 -36 -130 -49 -26 -12 -66 -28 -91 -35
 -25 -7 -67 -23 -95 -37 -27 -14 -73 -34 -102 -44 -28 -9 -69 -29 -90 -43 -21
