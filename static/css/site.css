@@ -111,7 +111,7 @@ a.lang-switch__item:focus-visible {
 	--color-surface: #faf8f5;                     /* contact card, sticky header, open mobile menu */
 	--color-title: #1c1a18;                       /* headings, project names, menu links */
 	--color-text: #1c1a18;                        /* body text */
-	--color-text-muted: #3d3833;                  /* secondary text: dates, diplomas, labels, plain paragraphs */
+	--color-text-muted: #3d3833;                  /* secondary text: dates, diplomas, contact labels, plain paragraphs, links on hover */
 	--color-text-subtle: #736c65;                 /* least important: inactive language, field placeholders */
 	--color-emphasis: #cf3329;                    /* coral text: name in the header, companies, hovers, focus ring */
 	--color-accent: #ff6157;                      /* coral decoration: photo, line between projects, footer M, button hover */
@@ -119,10 +119,7 @@ a.lang-switch__item:focus-visible {
 	--color-on-accent: #1c1a18;                   /* text and icons on the coral */
 	--color-btn-bg: #1c1a18;
 	--color-btn-text: #faf8f5;
-	--color-label: #1c1a18;                       /* contact labels (E-mail, LinkedIn, Region) */
-	--color-field-text: #3d3833;                  /* text typed in the form */
 	--color-placeholder: #3d3833;                 /* field placeholders */
-	--color-icon-burger: rgba(0, 0, 0, 0.5);      /* burger menu icon */
 	--color-line: #e3ddd5;                        /* field underline, menu separators, language separator */
 	--color-link-line: rgba(28, 26, 24, 0.5);     /* underline of links in text (e-mail, LinkedIn) */
 	--color-nav-line: rgba(28, 26, 24, 0.6);      /* animated underline of menu links */
@@ -139,7 +136,6 @@ a.lang-switch__item:focus-visible {
 	--color-error-bg: #fdecea;
 	--color-error-text: #7f1d1d;
 	--color-error-border: #c0392b;
-	--color-link-hover: rgba(28, 26, 24, 0.7);    /* links in text, on hover */
 	--shadow-header: 0 0 30px 0 rgba(0, 0, 0, 0.1);
 	--shadow-menu: none;                          /* open mobile menu */
 	--shadow-contact: 0 42px 34px -16px rgba(0, 0, 0, 0.3);
@@ -161,10 +157,7 @@ a.lang-switch__item:focus-visible {
 	--color-on-accent: #1c1a18;
 	--color-btn-bg: #faf8f5;
 	--color-btn-text: #1c1a18;
-	--color-label: #c9c3bb;
-	--color-field-text: #faf8f5;
 	--color-placeholder: #968e86;
-	--color-icon-burger: #faf8f5;
 	--color-line: #3a3632;
 	--color-link-line: rgba(250, 248, 245, 0.5);
 	--color-nav-line: rgba(250, 248, 245, 0.6);
@@ -181,7 +174,6 @@ a.lang-switch__item:focus-visible {
 	--color-error-bg: #2a1715;
 	--color-error-text: #f5c6c0;
 	--color-error-border: #c0392b;
-	--color-link-hover: #c9c3bb;
 	--shadow-header: 0 0 30px 0 rgba(0, 0, 0, 0.5);
 	--shadow-menu: 0 0 30px 0 rgba(0, 0, 0, 0.5);
 	--shadow-contact: 0 42px 34px -16px rgba(0, 0, 0, 0.6);
@@ -220,11 +212,9 @@ b,
 p,
 .education__date,
 .education__degree,
-.experience__date {
-	color: var(--color-text-muted);
-}
+.experience__date,
 .contact__info h4 {
-	color: var(--color-label);
+	color: var(--color-text-muted);
 }
 .experience__company,
 .header .navbar-brand span:first-child {
@@ -235,7 +225,7 @@ span a {
 	border-bottom-color: var(--color-link-line);
 }
 span a:hover {
-	color: var(--color-link-hover);
+	color: var(--color-text-muted);
 }
 ::selection {
 	background-color: var(--color-selection-bg);
@@ -264,7 +254,7 @@ html body ::selection {
 }
 .header .navbar-toggler,
 .navbar-light .navbar-toggler {
-	color: var(--color-icon-burger);
+	color: var(--color-text);
 }
 /* Burger icon drawn as a mask, so it takes the text colour (an SVG background cannot use variables) */
 .header .navbar-toggler-icon,
@@ -312,7 +302,7 @@ html body ::selection {
 input[type],
 textarea {
 	background-color: transparent;
-	color: var(--color-field-text);
+	color: var(--color-text);
 	border-bottom-color: var(--color-line);
 }
 input[type]::placeholder,
